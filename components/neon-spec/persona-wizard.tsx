@@ -44,6 +44,55 @@ const PRESET_HOBBIES = [
 
 const QUESTION_STEPS: Step[] = ["name", "hobbies", "profession", "chronotype"]
 
+function CheckIcon() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className="h-3.5 w-3.5 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M3.5 8.5 6.5 11.5 12.5 4.5" />
+    </svg>
+  )
+}
+
+function PlusIcon() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className="h-3.5 w-3.5 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M8 3.5v9M3.5 8h9" />
+    </svg>
+  )
+}
+
+function CloseIcon() {
+  return (
+    <svg
+      viewBox="0 0 16 16"
+      className="h-3.5 w-3.5 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      aria-hidden="true"
+    >
+      <path d="M4.5 4.5l7 7M11.5 4.5l-7 7" />
+    </svg>
+  )
+}
+
 export function PersonaWizard() {
   const [step, setStep] = React.useState<Step>("opening")
   const [name, setName] = React.useState("")
@@ -126,28 +175,29 @@ export function PersonaWizard() {
   const isQuestionStep = questionIndex !== -1
 
   return (
-    <div className="relative flex min-h-svh flex-col px-4 py-6 sm:px-8">
+    <div className="relative flex min-h-dvh flex-col px-4 pt-4 pb-[max(1.25rem,env(safe-area-inset-bottom))] sm:px-8 sm:py-6">
       <RotatingBackground />
+
       {/* Top bar */}
-      <header className="relative z-10 mx-auto flex w-full max-w-3xl items-center justify-between gap-4">
+      <header className="relative z-10 mx-auto flex w-full max-w-2xl items-center justify-between gap-4">
         <button
           type="button"
           onClick={handleReset}
-          className="flex items-center gap-2.5 text-left font-mono text-xs tracking-[0.25em] text-white/80 uppercase hover:text-white"
+          className="flex items-center gap-2.5 text-left font-display text-base font-bold tracking-wider text-slate-100 uppercase transition-opacity hover:opacity-85"
         >
           {/* oxlint-disable-next-line next/no-img-element */}
           <img
             src="/logo.svg"
             alt="MEKA"
-            className="h-7 w-7 rounded object-cover"
+            className="h-7 w-7 rounded-md object-cover"
           />
           <span>MEKA</span>
         </button>
 
         <div className="flex items-center gap-4">
           {isQuestionStep && (
-            <span className="font-mono text-xs tracking-widest text-cyan-300">
-              0{questionIndex + 1} / 0{QUESTION_STEPS.length}
+            <span className="font-mono text-xs tracking-wider text-cyan-200 tabular-nums">
+              {questionIndex + 1} / {QUESTION_STEPS.length}
             </span>
           )}
           <Button type="button" size="sm" tone="ghost" onClick={cycleFx}>
@@ -158,10 +208,10 @@ export function PersonaWizard() {
 
       {/* Progress bar */}
       {isQuestionStep && (
-        <div className="relative z-10 mx-auto mt-4 w-full max-w-3xl">
-          <div className="h-1 w-full bg-white/10">
+        <div className="relative z-10 mx-auto mt-5 w-full max-w-2xl">
+          <div className="h-1 w-full overflow-hidden rounded-full bg-white/15">
             <div
-              className="h-full bg-cyan-400 transition-all duration-300"
+              className="h-full rounded-full bg-cyan-400 transition-all duration-300 ease-out"
               style={{
                 width: `${((questionIndex + 1) / QUESTION_STEPS.length) * 100}%`,
               }}
@@ -173,21 +223,21 @@ export function PersonaWizard() {
       {/* Main stage */}
       <main
         key={step}
-        className="animate-meka-enter relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col items-center justify-center py-10"
+        className="animate-meka-enter relative z-10 mx-auto flex w-full max-w-2xl flex-1 flex-col items-center justify-center py-6 sm:py-12"
       >
         {step === "opening" && (
-          <section className="flex flex-col items-center gap-6 text-center">
+          <section className="flex flex-col items-center gap-8 text-center">
             {/* oxlint-disable-next-line next/no-img-element */}
             <img
               src="/logo.svg"
               alt="MEKA logo"
-              className="animate-meka-float h-24 w-24 rounded-xl object-cover"
+              className="h-24 w-24 rounded-2xl object-cover shadow-[0_20px_48px_-12px_rgba(34,211,238,0.4)]"
             />
             <div className="space-y-2">
-              <h1 className="text-5xl font-bold tracking-[0.18em] text-white uppercase sm:text-7xl">
+              <h1 className="font-display text-6xl leading-none font-bold tracking-[-0.02em] text-white uppercase sm:text-8xl">
                 MEKA
               </h1>
-              <p className="font-mono text-sm tracking-widest text-cyan-300/90">
+              <p className="text-base font-medium text-cyan-100/90">
                 Make your own persona
               </p>
             </div>
@@ -204,24 +254,26 @@ export function PersonaWizard() {
         )}
 
         {step === "name" && (
-          <section className="flex w-full max-w-lg flex-col gap-6">
-            <h2 className="text-2xl font-semibold tracking-wide text-white uppercase sm:text-3xl">
+          <section className="flex w-full max-w-md flex-col gap-6">
+            <h2 className="font-display text-3xl leading-tight font-bold tracking-[-0.02em] text-balance text-white uppercase sm:text-4xl">
               What is your name?
             </h2>
 
             <input
               type="text"
               autoFocus
+              enterKeyHint="next"
+              aria-label="Your name"
               value={name}
               onChange={(e) => setName(e.target.value)}
               onKeyDown={(e) => {
                 if (e.key === "Enter" && name.trim()) setStep("hobbies")
               }}
               placeholder="Kira"
-              className="w-full border border-white/20 bg-black/50 px-4 py-3 font-mono text-base text-white placeholder:text-white/30 focus:border-cyan-400 focus:outline-none"
+              className="min-h-12 w-full rounded-xl bg-[#0a0f1a]/85 px-4 py-3 text-base text-white ring-1 ring-white/20 placeholder:text-slate-400 focus:ring-2 focus:ring-cyan-400 focus:outline-none"
             />
 
-            <div className="flex items-center justify-between pt-2">
+            <div className="flex items-center justify-between gap-3 pt-2">
               <Button
                 type="button"
                 tone="ghost"
@@ -243,8 +295,8 @@ export function PersonaWizard() {
         )}
 
         {step === "hobbies" && (
-          <section className="flex w-full max-w-lg flex-col gap-6">
-            <h2 className="text-2xl font-semibold tracking-wide text-white uppercase sm:text-3xl">
+          <section className="flex w-full max-w-md flex-col gap-6">
+            <h2 className="font-display text-3xl leading-tight font-bold tracking-[-0.02em] text-balance text-white uppercase sm:text-4xl">
               What are your hobbies?
             </h2>
 
@@ -255,16 +307,17 @@ export function PersonaWizard() {
                   <button
                     key={hobby}
                     type="button"
+                    aria-pressed={selected}
                     onClick={() => toggleHobby(hobby)}
                     className={cn(
-                      "border px-3 py-1.5 font-mono text-xs tracking-wider uppercase transition-all duration-150 hover:-translate-y-0.5 active:scale-95",
+                      "inline-flex min-h-10 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium transition-colors sm:min-h-9 sm:py-1.5",
                       selected
-                        ? "border-cyan-400 bg-cyan-400/20 text-cyan-200 shadow-[0_0_12px_rgba(34,211,238,0.25)]"
-                        : "border-white/15 bg-black/40 text-white/65 hover:border-white/40 hover:text-white"
+                        ? "bg-cyan-400/20 text-cyan-100 ring-1 ring-cyan-400"
+                        : "bg-[#0a0f1a]/80 text-slate-200 ring-1 ring-white/15 hover:bg-white/10 hover:text-white"
                     )}
                   >
-                    {selected ? "✓ " : "+ "}
-                    {hobby}
+                    {selected ? <CheckIcon /> : <PlusIcon />}
+                    <span>{hobby}</span>
                   </button>
                 )
               })}
@@ -273,6 +326,8 @@ export function PersonaWizard() {
             <div className="flex gap-2">
               <input
                 type="text"
+                enterKeyHint="done"
+                aria-label="Custom hobby"
                 value={customHobby}
                 onChange={(e) => setCustomHobby(e.target.value)}
                 onKeyDown={(e) => {
@@ -282,7 +337,7 @@ export function PersonaWizard() {
                   }
                 }}
                 placeholder="Custom hobby..."
-                className="flex-1 border border-white/20 bg-black/50 px-3 py-2 font-mono text-sm text-white placeholder:text-white/30 focus:border-cyan-400 focus:outline-none"
+                className="min-h-11 flex-1 rounded-xl bg-[#0a0f1a]/85 px-3.5 py-2.5 text-base text-white ring-1 ring-white/20 placeholder:text-slate-400 focus:ring-2 focus:ring-cyan-400 focus:outline-none sm:text-sm"
               />
               <Button
                 type="button"
@@ -304,9 +359,10 @@ export function PersonaWizard() {
                       key={hobby}
                       type="button"
                       onClick={() => toggleHobby(hobby)}
-                      className="border border-cyan-400 bg-cyan-400/20 px-3 py-1 font-mono text-xs tracking-wider text-cyan-200 uppercase"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-cyan-400/20 px-3 py-1 text-xs font-medium text-cyan-100 ring-1 ring-cyan-400"
                     >
-                      ✓ {hobby} &times;
+                      <span>{hobby}</span>
+                      <CloseIcon />
                     </button>
                   ))}
               </div>
@@ -334,14 +390,16 @@ export function PersonaWizard() {
         )}
 
         {step === "profession" && (
-          <section className="flex w-full max-w-lg flex-col gap-6">
-            <h2 className="text-2xl font-semibold tracking-wide text-white uppercase sm:text-3xl">
+          <section className="flex w-full max-w-md flex-col gap-6">
+            <h2 className="font-display text-3xl leading-tight font-bold tracking-[-0.02em] text-balance text-white uppercase sm:text-4xl">
               What is your current profession?
             </h2>
 
             <input
               type="text"
               autoFocus
+              enterKeyHint="next"
+              aria-label="Current profession"
               value={profession}
               onChange={(e) => setProfession(e.target.value)}
               onKeyDown={(e) => {
@@ -350,7 +408,7 @@ export function PersonaWizard() {
                 }
               }}
               placeholder="Software Engineer"
-              className="w-full border border-white/20 bg-black/50 px-4 py-3 font-mono text-base text-white placeholder:text-white/30 focus:border-cyan-400 focus:outline-none"
+              className="min-h-12 w-full rounded-xl bg-[#0a0f1a]/85 px-4 py-3 text-base text-white ring-1 ring-white/20 placeholder:text-slate-400 focus:ring-2 focus:ring-cyan-400 focus:outline-none"
             />
 
             <div className="flex items-center justify-between pt-2">
@@ -375,45 +433,50 @@ export function PersonaWizard() {
         )}
 
         {step === "chronotype" && (
-          <section className="flex w-full max-w-lg flex-col gap-6">
-            <h2 className="text-2xl font-semibold tracking-wide text-white uppercase sm:text-3xl">
+          <section className="flex w-full max-w-md flex-col gap-6">
+            <h2 className="font-display text-3xl leading-tight font-bold tracking-[-0.02em] text-balance text-white uppercase sm:text-4xl">
               Night or Day person?
             </h2>
 
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="grid grid-cols-2 gap-4">
               <button
                 type="button"
+                aria-pressed={chronotype === "night"}
                 onClick={() => setChronotype("night")}
                 className={cn(
-                  "flex items-center justify-center border py-10 text-center transition-all",
+                  "flex items-center justify-center rounded-2xl py-10 text-center transition-all",
                   chronotype === "night"
-                    ? "border-cyan-400 bg-cyan-400/15 shadow-[0_0_20px_rgba(34,211,238,0.18)]"
-                    : "border-white/15 bg-black/40 hover:border-white/35"
+                    ? "bg-cyan-400/20 text-cyan-100 shadow-[0_16px_36px_-14px_rgba(34,211,238,0.45)] ring-2 ring-cyan-400"
+                    : "bg-[#0a0f1a]/80 text-slate-200 ring-1 ring-white/15 hover:bg-white/10 hover:text-white"
                 )}
               >
-                <span className="text-xl font-bold tracking-widest text-white uppercase">
+                <span className="font-display text-2xl font-bold tracking-wider uppercase">
                   NIGHT
                 </span>
               </button>
 
               <button
                 type="button"
+                aria-pressed={chronotype === "day"}
                 onClick={() => setChronotype("day")}
                 className={cn(
-                  "flex items-center justify-center border py-10 text-center transition-all",
+                  "flex items-center justify-center rounded-2xl py-10 text-center transition-all",
                   chronotype === "day"
-                    ? "border-yellow-300 bg-yellow-300/15 shadow-[0_0_20px_rgba(253,224,71,0.15)]"
-                    : "border-white/15 bg-black/40 hover:border-white/35"
+                    ? "bg-amber-400/20 text-amber-100 shadow-[0_16px_36px_-14px_rgba(251,191,36,0.45)] ring-2 ring-amber-400"
+                    : "bg-[#0a0f1a]/80 text-slate-200 ring-1 ring-white/15 hover:bg-white/10 hover:text-white"
                 )}
               >
-                <span className="text-xl font-bold tracking-widest text-white uppercase">
+                <span className="font-display text-2xl font-bold tracking-wider uppercase">
                   DAY
                 </span>
               </button>
             </div>
 
             {error && (
-              <div className="border border-red-500/60 bg-red-950/50 px-4 py-3 font-mono text-xs text-red-200">
+              <div
+                role="alert"
+                className="rounded-xl bg-red-950/80 px-4 py-3 text-sm text-red-100 ring-1 ring-red-400/50"
+              >
                 {error}
               </div>
             )}
@@ -441,19 +504,19 @@ export function PersonaWizard() {
 
         {step === "generating" && (
           <section className="flex flex-col items-center gap-5 text-center">
-            <div className="relative h-20 w-20 overflow-hidden rounded-xl border border-cyan-400/50 bg-black/60 p-2 shadow-[0_0_30px_rgba(34,211,238,0.25)]">
+            <div className="relative h-20 w-20 overflow-hidden rounded-2xl bg-[#0a0f1a]/85 p-2 shadow-[0_18px_40px_-12px_rgba(34,211,238,0.4)] ring-1 ring-cyan-400/45">
               {/* oxlint-disable-next-line next/no-img-element */}
               <img
                 src="/logo.svg"
                 alt="MEKA"
-                className="h-full w-full animate-pulse object-cover"
+                className="h-full w-full object-cover"
               />
               <div
                 aria-hidden="true"
-                className="animate-meka-scan pointer-events-none absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-transparent via-cyan-400/60 to-transparent"
+                className="animate-meka-scan pointer-events-none absolute inset-x-0 top-0 h-5 bg-gradient-to-b from-transparent via-cyan-400/70 to-transparent"
               />
             </div>
-            <p className="animate-pulse font-mono text-xs tracking-[0.3em] text-cyan-300 uppercase">
+            <p className="font-mono text-xs tracking-[0.24em] text-cyan-200 uppercase">
               SYNTHESIZING...
             </p>
           </section>
