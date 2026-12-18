@@ -21,5 +21,7 @@
   },
   "menuColor": "inverted-translucent",
   "menuAccent": "subtle",
-  "registries": {}
+  "registries": {
+    "@cyberspec-ui": "https://www.cyberspec.dev/r/{name}.json"
+  }
 }
