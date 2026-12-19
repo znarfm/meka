@@ -17,7 +17,18 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className="antialiased">
       <body>
-        <Cyber data-crt="" className="min-h-dvh">
+        <Cyber
+          data-crt=""
+          className="min-h-dvh"
+          style={
+            {
+              "--cy-font":
+                'var(--font-rajdhani), "Rajdhani", system-ui, sans-serif',
+              "--cy-mono":
+                'var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace',
+            } as React.CSSProperties
+          }
+        >
           <Toasts />
           {children}
         </Cyber>

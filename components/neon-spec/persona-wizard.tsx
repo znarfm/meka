@@ -240,6 +240,7 @@ export function PersonaWizard() {
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6">
         <Navbar
           label="MEKA terminal"
+          className="meka-navbar"
           items={[]}
           leading={
             <>
@@ -273,7 +274,7 @@ export function PersonaWizard() {
             <Screen
               label="MEKA persona scanner"
               hints={hints}
-              code="MEKA // PERSONA FABRICATION UNIT // 2027"
+              code="MEKA // PERSONA UNIT // 2027"
             >
               <div className="flex min-h-[52vh] flex-col items-center justify-center gap-6 text-center">
                 <Avatar
