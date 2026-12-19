@@ -41,7 +41,10 @@ function Navbar({
   items: NavbarItem[]
   leading?: React.ReactNode
   trailing?: React.ReactNode
-  onNavigate?: (item: NavbarItem, event: React.MouseEvent<HTMLAnchorElement>) => void
+  onNavigate?: (
+    item: NavbarItem,
+    event: React.MouseEvent<HTMLAnchorElement>
+  ) => void
   code?: string
 }) {
   return (
@@ -101,7 +104,10 @@ function NavbarReadout({
   const filled = progress == null ? null : Math.min(1, Math.max(0, progress))
   return (
     <span data-kit="navbar-readout" data-tone={tone} {...props}>
-      <span data-kit="navbar-readout-label" data-sr-only={hideLabel ? "" : undefined}>
+      <span
+        data-kit="navbar-readout-label"
+        data-sr-only={hideLabel ? "" : undefined}
+      >
         {label}
       </span>{" "}
       <span data-kit="navbar-readout-value">{value}</span>

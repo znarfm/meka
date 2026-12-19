@@ -10,8 +10,19 @@ import "@/components/ui/cyber/micro.css"
 // person needs.
 
 // A line of micro-print. `vertical` runs it down a spine.
-function Micro({ vertical, ...props }: React.ComponentProps<"span"> & { vertical?: boolean }) {
-  return <span data-kit="micro" data-micro="" data-vertical={vertical ? "" : undefined} aria-hidden {...props} />
+function Micro({
+  vertical,
+  ...props
+}: React.ComponentProps<"span"> & { vertical?: boolean }) {
+  return (
+    <span
+      data-kit="micro"
+      data-micro=""
+      data-vertical={vertical ? "" : undefined}
+      aria-hidden
+      {...props}
+    />
+  )
 }
 
 // The bars of a code are read off the string: a guard at each end, and seven
@@ -40,7 +51,12 @@ function Barcode({
   size = 18,
   style,
   ...props
-}: Omit<React.ComponentProps<"svg">, "children"> & { value: string; vertical?: boolean; unit?: number; size?: number }) {
+}: Omit<React.ComponentProps<"svg">, "children"> & {
+  value: string
+  vertical?: boolean
+  unit?: number
+  size?: number
+}) {
   const bits = React.useMemo(() => modules(value), [value])
   const bars: { at: number; length: number }[] = []
   for (let i = 0; i < bits.length; i++) {
@@ -57,11 +73,22 @@ function Barcode({
       preserveAspectRatio="none"
       aria-hidden
       focusable="false"
-      style={{ "--barcode-modules": bits.length, "--barcode-unit": `${unit}px`, "--barcode-size": `${size}px`, ...style } as React.CSSProperties}
+      style={
+        {
+          "--barcode-modules": bits.length,
+          "--barcode-unit": `${unit}px`,
+          "--barcode-size": `${size}px`,
+          ...style,
+        } as React.CSSProperties
+      }
       {...props}
     >
       {bars.map((bar) =>
-        vertical ? <rect key={bar.at} x="0" y={bar.at} width="1" height={bar.length} /> : <rect key={bar.at} x={bar.at} y="0" width={bar.length} height="1" />,
+        vertical ? (
+          <rect key={bar.at} x="0" y={bar.at} width="1" height={bar.length} />
+        ) : (
+          <rect key={bar.at} x={bar.at} y="0" width={bar.length} height="1" />
+        )
       )}
     </svg>
   )
@@ -69,7 +96,12 @@ function Barcode({
 
 // A tick rule: a mark every `step` px, every fifth one longer. It fills the
 // width of what it's in, or the height with `vertical`.
-function Ruler({ vertical, step = 4, style, ...props }: React.ComponentProps<"span"> & { vertical?: boolean; step?: number }) {
+function Ruler({
+  vertical,
+  step = 4,
+  style,
+  ...props
+}: React.ComponentProps<"span"> & { vertical?: boolean; step?: number }) {
   return (
     <span
       data-kit="ruler"
@@ -85,7 +117,8 @@ function Ruler({ vertical, step = 4, style, ...props }: React.ComponentProps<"sp
 // of the same seed (and on the server).
 function seeded(seed: string) {
   let state = 2166136261
-  for (const char of seed) state = Math.imul(state ^ char.codePointAt(0)!, 16777619)
+  for (const char of seed)
+    state = Math.imul(state ^ char.codePointAt(0)!, 16777619)
   return () => {
     state = (state + 0x6d2b79f5) | 0
     let t = Math.imul(state ^ (state >>> 15), 1 | state)
@@ -108,15 +141,28 @@ function DataStream({
   bytes = 2,
   seed = "CS-07",
   ...props
-}: Omit<React.ComponentProps<"span">, "children"> & { rows?: number; bytes?: number; seed?: string }) {
-  const row = React.useCallback((random: () => number) => Array.from({ length: bytes }, () => hexByte(random())).join(" "), [bytes])
+}: Omit<React.ComponentProps<"span">, "children"> & {
+  rows?: number
+  bytes?: number
+  seed?: string
+}) {
+  const row = React.useCallback(
+    (random: () => number) =>
+      Array.from({ length: bytes }, () => hexByte(random())).join(" "),
+    [bytes]
+  )
   const first = React.useMemo(() => {
     const random = seeded(seed)
     return Array.from({ length: rows }, () => row(random))
   }, [rows, row, seed])
-  const [state, setState] = React.useState<{ from: string[]; lines: string[]; fresh: number }>({ from: first, lines: first, fresh: -1 })
+  const [state, setState] = React.useState<{
+    from: string[]
+    lines: string[]
+    fresh: number
+  }>({ from: first, lines: first, fresh: -1 })
   // New props start a new column.
-  const current = state.from === first ? state : { from: first, lines: first, fresh: -1 }
+  const current =
+    state.from === first ? state : { from: first, lines: first, fresh: -1 }
   const full = React.useSyncExternalStore(onFxChange, fxFull, () => false)
 
   React.useEffect(() => {
@@ -136,7 +182,10 @@ function DataStream({
   return (
     <span data-kit="data-stream" data-micro="" aria-hidden {...props}>
       {current.lines.map((line, index) => (
-        <span key={index} data-fresh={full && index === current.fresh ? "" : undefined}>
+        <span
+          key={index}
+          data-fresh={full && index === current.fresh ? "" : undefined}
+        >
           {line}
         </span>
       ))}
@@ -153,13 +202,23 @@ function Corners({
   inset = 0,
   style,
   ...props
-}: Omit<React.ComponentProps<"span">, "children"> & { variant?: "bracket" | "cross"; size?: number; inset?: number }) {
+}: Omit<React.ComponentProps<"span">, "children"> & {
+  variant?: "bracket" | "cross"
+  size?: number
+  inset?: number
+}) {
   return (
     <span
       data-kit="corners"
       data-variant={variant}
       aria-hidden
-      style={{ "--corners-size": `${size}px`, "--corners-inset": `${inset}px`, ...style } as React.CSSProperties}
+      style={
+        {
+          "--corners-size": `${size}px`,
+          "--corners-inset": `${inset}px`,
+          ...style,
+        } as React.CSSProperties
+      }
       {...props}
     />
   )

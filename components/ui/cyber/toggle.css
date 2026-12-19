@@ -62,7 +62,11 @@
 
       @media (hover: hover) {
         &:hover:not([data-disabled]) {
-          --frame-fill: color-mix(in srgb, var(--cy-accent) 52%, var(--cy-panel));
+          --frame-fill: color-mix(
+            in srgb,
+            var(--cy-accent) 52%,
+            var(--cy-panel)
+          );
         }
       }
     }
@@ -102,7 +106,11 @@
        its solid lamp, so it still says which way it was left. */
     &[data-disabled] {
       --frame-line: var(--cy-line-deco);
-      --frame-image: repeating-linear-gradient(135deg, transparent 0 5px, var(--cy-line-deco) 5px 6px);
+      --frame-image: repeating-linear-gradient(
+        135deg,
+        transparent 0 5px,
+        var(--cy-line-deco) 5px 6px
+      );
       color: var(--cy-ink-mute);
       cursor: not-allowed;
 

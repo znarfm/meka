@@ -9,11 +9,22 @@ type Tone = "info" | "success" | "warning" | "danger"
 // What each tone prints besides its color: a glyph on the spine and a word
 // in the corner, so the four are told apart without seeing the hue. The two
 // that can't wait interrupt a screen reader; the other two are polite.
-const tones: Record<Tone, { glyph: React.ReactNode; word: string; role: "status" | "alert" }> = {
+const tones: Record<
+  Tone,
+  { glyph: React.ReactNode; word: string; role: "status" | "alert" }
+> = {
   info: { glyph: <Info aria-hidden />, word: "Notice", role: "status" },
   success: { glyph: <Check aria-hidden />, word: "Clear", role: "status" },
-  warning: { glyph: <TriangleAlert aria-hidden />, word: "Caution", role: "alert" },
-  danger: { glyph: <OctagonAlert aria-hidden />, word: "Critical", role: "alert" },
+  warning: {
+    glyph: <TriangleAlert aria-hidden />,
+    word: "Caution",
+    role: "alert",
+  },
+  danger: {
+    glyph: <OctagonAlert aria-hidden />,
+    word: "Critical",
+    role: "alert",
+  },
 }
 
 // An inline notice: a frame with a thick spine in the tone's color, its
@@ -40,7 +51,13 @@ function Alert({
 }) {
   const spec = tones[tone]
   return (
-    <div data-kit="alert" data-frame="spine br" data-tone={tone} role={spec.role} {...props}>
+    <div
+      data-kit="alert"
+      data-frame="spine br"
+      data-tone={tone}
+      role={spec.role}
+      {...props}
+    >
       <span data-kit="alert-glyph" aria-hidden>
         {spec.glyph}
       </span>

@@ -57,7 +57,13 @@
     text-transform: uppercase;
     color: var(--cy-on-solid);
     background: var(--tone);
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 5px), calc(100% - 5px) 100%, 0 100%);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - 5px),
+      calc(100% - 5px) 100%,
+      0 100%
+    );
 
     &::before {
       content: "";
@@ -110,7 +116,11 @@
       var(--rest) var(--low, 0%) var(--high, 100%),
       var(--zone-high) var(--high, 100%) 100%
     );
-    mask-image: repeating-linear-gradient(var(--dir), var(--on) 0 calc(var(--seg) - var(--gap)), transparent calc(var(--seg) - var(--gap)) var(--seg));
+    mask-image: repeating-linear-gradient(
+      var(--dir),
+      var(--on) 0 calc(var(--seg) - var(--gap)),
+      transparent calc(var(--seg) - var(--gap)) var(--seg)
+    );
     /* Two pixels wider than the track, which pushes the gap after the last
        segment out of sight. */
     mask-size: calc(100% + var(--gap)) 100%;
@@ -133,7 +143,10 @@
      step: a segment is lit or it isn't. Any reading above zero lights at
      least one, so a small value never reads as none. */
   [data-skin="cyber"] [data-kit="meter-indicator"] {
-    --lit: max(round(nearest, var(--meter-value), var(--seg)), min(calc(var(--meter-value) * 1000), var(--seg)));
+    --lit: max(
+      round(nearest, var(--meter-value), var(--seg)),
+      min(calc(var(--meter-value) * 1000), var(--seg))
+    );
 
     height: 100%;
     min-width: var(--lit);

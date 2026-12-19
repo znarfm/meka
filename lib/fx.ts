@@ -4,7 +4,9 @@ const storageKey = "cyberspec:fx"
 const levels: FxLevel[] = ["full", "calm", "off"]
 const listeners = new Set<(level: FxLevel) => void>()
 
-const reduced = () => typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches
+const reduced = () =>
+  typeof matchMedia !== "undefined" &&
+  matchMedia("(prefers-reduced-motion: reduce)").matches
 
 function stored(): FxLevel | null {
   try {
@@ -22,7 +24,10 @@ function fxLevel(): FxLevel {
 
 function apply() {
   const level = fxLevel()
-  for (const root of document.querySelectorAll<HTMLElement>('[data-skin="cyber"]:not([data-fx-pinned])')) root.dataset.fx = level
+  for (const root of document.querySelectorAll<HTMLElement>(
+    '[data-skin="cyber"]:not([data-fx-pinned])'
+  ))
+    root.dataset.fx = level
   listeners.forEach((listener) => listener(level))
 }
 
@@ -49,15 +54,31 @@ const fxMoves = () => fxLevel() !== "off"
 
 function installFx() {
   apply()
-  matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", apply)
+  matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
+    "change",
+    apply
+  )
   // Roots that mount later (a second <Cyber>, a route change) get the level
   // too.
   new MutationObserver((records) => {
     for (const record of records)
       for (const node of record.addedNodes)
-        if (node instanceof HTMLElement && (node.matches('[data-skin="cyber"]') || node.querySelector('[data-skin="cyber"]'))) return apply()
+        if (
+          node instanceof HTMLElement &&
+          (node.matches('[data-skin="cyber"]') ||
+            node.querySelector('[data-skin="cyber"]'))
+        )
+          return apply()
   }).observe(document.body, { childList: true, subtree: true })
 }
 
-export { fxFull, fxLevel, fxMoves, installFx, levels as fxLevels, onFxChange, setFxLevel }
+export {
+  fxFull,
+  fxLevel,
+  fxMoves,
+  installFx,
+  levels as fxLevels,
+  onFxChange,
+  setFxLevel,
+}
 export type { FxLevel }

@@ -49,11 +49,19 @@ function eventKeyOf(glyph: string) {
 // someone is typing, or as part of a shortcut, isn't a hint's business.
 type Watcher = (key: string | null, down: boolean) => void
 const watchers = new Set<Watcher>()
-const typing = 'input, textarea, select, [contenteditable=""], [contenteditable="true"]'
+const typing =
+  'input, textarea, select, [contenteditable=""], [contenteditable="true"]'
 
 function onKey(event: KeyboardEvent) {
   const down = event.type === "keydown"
-  if (down && (event.metaKey || event.ctrlKey || event.altKey || (event.target as Element | null)?.closest?.(typing))) return
+  if (
+    down &&
+    (event.metaKey ||
+      event.ctrlKey ||
+      event.altKey ||
+      (event.target as Element | null)?.closest?.(typing))
+  )
+    return
   const key = event.key.toLowerCase()
   watchers.forEach((watcher) => watcher(key, down))
 }
@@ -86,7 +94,13 @@ function useHeld(glyphs: string[]) {
     return watchKeys((key, down) => {
       if (key === null) return setHeld((now) => (now.length ? [] : now))
       if (!mine.has(key)) return
-      setHeld((now) => (down ? (now.includes(key) ? now : [...now, key]) : now.filter((other) => other !== key)))
+      setHeld((now) =>
+        down
+          ? now.includes(key)
+            ? now
+            : [...now, key]
+          : now.filter((other) => other !== key)
+      )
     })
   }, [wanted])
   return held
@@ -113,14 +127,25 @@ type KeyHintSpec = {
 // - The glyph lights while its key is held on the keyboard, so the screen
 //   answers the press. The hint only shows the key: binding it to the
 //   action is the screen's job.
-function KeyHint({ keys, label, onPress, action, disabled, ...props }: KeyHintSpec & Omit<React.ComponentProps<"span">, "children">) {
+function KeyHint({
+  keys,
+  label,
+  onPress,
+  action,
+  disabled,
+  ...props
+}: KeyHintSpec & Omit<React.ComponentProps<"span">, "children">) {
   const glyphs = Array.isArray(keys) ? keys : [keys]
   const held = useHeld(glyphs)
   const content = (
     <>
       <span data-kit="key-hint-keys">
         {glyphs.map((glyph) => (
-          <kbd key={glyph} data-kit="key-hint-key" data-held={held.includes(eventKeyOf(glyph)) ? "" : undefined}>
+          <kbd
+            key={glyph}
+            data-kit="key-hint-key"
+            data-held={held.includes(eventKeyOf(glyph)) ? "" : undefined}
+          >
             {glyph in spoken ? (
               <>
                 <span aria-hidden>{glyph}</span>

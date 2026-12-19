@@ -3,7 +3,16 @@
 import * as React from "react"
 import { Check, MessageSquare, OctagonX, TriangleAlert, X } from "lucide-react"
 import { OverlayHost } from "@ui-sdk/react/overlays"
-import { Toast, ToastAction, ToastClose, ToastDescription, ToastTitle, toast, type ToastData, type ToastType } from "@ui-sdk/react/toast"
+import {
+  Toast,
+  ToastAction,
+  ToastClose,
+  ToastDescription,
+  ToastTitle,
+  toast,
+  type ToastData,
+  type ToastType,
+} from "@ui-sdk/react/toast"
 import { haptic, type Haptic } from "@/lib/haptics"
 import { sfx } from "@/lib/sound"
 import "@/components/ui/cyber/button.css"
@@ -27,7 +36,10 @@ type NotifyOptions = {
 
 // What each tone sounds and feels like as it arrives. Info is only
 // something appearing.
-const arrival: Record<Tone, { voice: Parameters<typeof sfx>[0]; touch: Haptic }> = {
+const arrival: Record<
+  Tone,
+  { voice: Parameters<typeof sfx>[0]; touch: Haptic }
+> = {
   info: { voice: "open", touch: "light" },
   success: { voice: "success", touch: "success" },
   warning: { voice: "warning", touch: "warning" },
@@ -40,7 +52,10 @@ const arrival: Record<Tone, { voice: Parameters<typeof sfx>[0]; touch: Haptic }>
 //   notify("Route cleared", { tone: "success", description: "Glasswater checkpoint is behind you." })
 //
 // `notify.dismiss(id)` closes one toast, and `notify.dismiss()` all of them.
-function raise(title: string, { tone = "info", description, action, duration, id }: NotifyOptions = {}) {
+function raise(
+  title: string,
+  { tone = "info", description, action, duration, id }: NotifyOptions = {}
+) {
   sfx(arrival[tone].voice)
   haptic(arrival[tone].touch)
   return toast[tone](title, {
@@ -49,11 +64,15 @@ function raise(title: string, { tone = "info", description, action, duration, id
     // defaults stand.
     ...(duration !== undefined && { duration }),
     ...(id !== undefined && { id }),
-    ...(action && { action: { label: action.label, onAction: () => action.onAction() } }),
+    ...(action && {
+      action: { label: action.label, onAction: () => action.onAction() },
+    }),
   })
 }
 
-const notify = Object.assign(raise, { dismiss: (id?: string) => toast.dismiss(id) })
+const notify = Object.assign(raise, {
+  dismiss: (id?: string) => toast.dismiss(id),
+})
 
 // The glyph and the word that say what a toast is about, so its color never
 // has to.
@@ -63,7 +82,10 @@ const marks: Record<ToastType, { icon: React.ReactNode; tag: string }> = {
   success: { icon: <Check aria-hidden />, tag: "OK" },
   warning: { icon: <TriangleAlert aria-hidden />, tag: "WARN" },
   error: { icon: <OctagonX aria-hidden />, tag: "ERR" },
-  loading: { icon: <span data-kit="toast-busy" data-motion="essential" />, tag: "BUSY" },
+  loading: {
+    icon: <span data-kit="toast-busy" data-motion="essential" />,
+    tag: "BUSY",
+  },
 }
 
 // One toast: a solid strip in its tone's color carrying the glyph, the
@@ -84,7 +106,12 @@ function Notice({ data }: { data: ToastData<React.ReactNode> }) {
             {mark.tag}
           </span>
           {data.dismissible !== false && (
-            <ToastClose data-kit="toast-close" data-frame="" data-press-flash="" aria-label="Dismiss">
+            <ToastClose
+              data-kit="toast-close"
+              data-frame=""
+              data-press-flash=""
+              aria-label="Dismiss"
+            >
               <X aria-hidden />
             </ToastClose>
           )}
@@ -92,7 +119,13 @@ function Notice({ data }: { data: ToastData<React.ReactNode> }) {
         {(data.description != null || data.action) && (
           <div data-kit="toast-body">
             <ToastDescription data-kit="toast-description" />
-            <ToastAction data-kit="button" data-frame="notch br" data-press-flash="" data-tone="secondary" data-size="sm" />
+            <ToastAction
+              data-kit="button"
+              data-frame="notch br"
+              data-press-flash=""
+              data-tone="secondary"
+              data-size="sm"
+            />
           </div>
         )}
         {/* ui-sdk keeps the countdown to itself, so the bar is drawn from
@@ -100,7 +133,19 @@ function Notice({ data }: { data: ToastData<React.ReactNode> }) {
             countdown is. A new key restarts it when the toast is updated,
             as the countdown restarts. It carries meaning, so it runs at
             every FX level. */}
-        {timed && <span key={data.version} data-kit="toast-timer" data-motion="essential" style={{ "--toast-duration": `${data.duration}ms` } as React.CSSProperties} aria-hidden />}
+        {timed && (
+          <span
+            key={data.version}
+            data-kit="toast-timer"
+            data-motion="essential"
+            style={
+              {
+                "--toast-duration": `${data.duration}ms`,
+              } as React.CSSProperties
+            }
+            aria-hidden
+          />
+        )}
       </div>
     </Toast>
   )
@@ -132,7 +177,7 @@ function useFirstMounted() {
   return React.useSyncExternalStore(
     watch,
     () => mounted[0] === id,
-    () => false,
+    () => false
   )
 }
 
@@ -172,7 +217,13 @@ const isAway = () => blurred || document.visibilityState === "hidden"
 //
 // - `label` names the region for assistive technology.
 // - `maxVisible` is how many show at once.
-function Toasts({ label = "Notifications", maxVisible = 3 }: { label?: string; maxVisible?: number }) {
+function Toasts({
+  label = "Notifications",
+  maxVisible = 3,
+}: {
+  label?: string
+  maxVisible?: number
+}) {
   const first = useFirstMounted()
   const away = React.useSyncExternalStore(watchAway, isAway, () => false)
   if (!first) return null

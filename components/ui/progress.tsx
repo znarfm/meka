@@ -1,7 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { Progress as SdkProgress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "@ui-sdk/react/progress"
+import {
+  Progress as SdkProgress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValue,
+} from "@ui-sdk/react/progress"
 import "@/components/ui/cyber/progress.css"
 
 // A task's progress, as a bar of segments that light one at a time, with the
@@ -38,13 +44,24 @@ function Progress({
       value={value}
       // The printed readout is hidden from screen readers, which get the
       // value from the bar itself: while it has none, they get the word.
-      getValueLabel={getValueLabel ?? ((current, details) => (current == null ? busyLabel : details.formatted))}
-      style={(state) => ({ "--segments": segments, ...(typeof style === "function" ? style(state) : style) }) as React.CSSProperties}
+      getValueLabel={
+        getValueLabel ??
+        ((current, details) =>
+          current == null ? busyLabel : details.formatted)
+      }
+      style={(state) =>
+        ({
+          "--segments": segments,
+          ...(typeof style === "function" ? style(state) : style),
+        }) as React.CSSProperties
+      }
       {...props}
     >
       <span data-kit="progress-head">
         <ProgressLabel data-kit="label">{label}</ProgressLabel>
-        <ProgressValue data-kit="progress-value">{(state) => state.text || busyLabel}</ProgressValue>
+        <ProgressValue data-kit="progress-value">
+          {(state) => state.text || busyLabel}
+        </ProgressValue>
       </span>
       <ProgressTrack data-kit="progress-track">
         <ProgressIndicator data-kit="progress-indicator" />

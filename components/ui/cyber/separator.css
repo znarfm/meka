@@ -23,7 +23,8 @@
       flex: 1 1 0;
       min-width: 0;
       height: var(--separator-tick);
-      background: linear-gradient(var(--separator-rule), var(--separator-rule)) center / 100% 1px no-repeat;
+      background: linear-gradient(var(--separator-rule), var(--separator-rule))
+        center / 100% 1px no-repeat;
     }
     &::before {
       border-inline-start: 1px solid var(--separator-mark);
@@ -54,7 +55,11 @@
         width: var(--separator-tick);
         height: auto;
         border-inline: 0;
-        background: linear-gradient(var(--separator-rule), var(--separator-rule)) center / 1px 100% no-repeat;
+        background: linear-gradient(
+            var(--separator-rule),
+            var(--separator-rule)
+          )
+          center / 1px 100% no-repeat;
       }
       &::before {
         border-block-start: 1px solid var(--separator-mark);

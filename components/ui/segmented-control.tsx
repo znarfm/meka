@@ -49,9 +49,13 @@ function SegmentedControl<T extends string = string>({
         data-icon-only={iconOnly ? "" : undefined}
         {...props}
       >
-        <SegmentedControlIndicator data-kit="segmented-control-indicator" data-frame="tl br" />
+        <SegmentedControlIndicator
+          data-kit="segmented-control-indicator"
+          data-frame="tl br"
+        />
         {options.map((entry) => {
-          const option: Segment<T> = typeof entry === "string" ? { value: entry, label: entry } : entry
+          const option: Segment<T> =
+            typeof entry === "string" ? { value: entry, label: entry } : entry
           return (
             <SegmentedControlItem
               key={option.value}

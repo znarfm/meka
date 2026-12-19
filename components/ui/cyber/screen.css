@@ -17,11 +17,16 @@
     gap: 12px 28px;
     padding-block-end: 12px;
     border-block-end: 1px solid var(--cy-line-ctl);
-    background:
-      repeating-linear-gradient(90deg, var(--cy-line-deco) 0 1px, transparent 1px 12px) left bottom / 100% 4px no-repeat;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--cy-line-deco) 0 1px,
+        transparent 1px 12px
+      )
+      left bottom / 100% 4px no-repeat;
   }
 
-  [data-skin="cyber"] :is([data-kit="screen-status-lead"], [data-kit="screen-status-aside"]) {
+  [data-skin="cyber"]
+    :is([data-kit="screen-status-lead"], [data-kit="screen-status-aside"]) {
     display: flex;
     flex-wrap: wrap;
     align-items: end;

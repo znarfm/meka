@@ -25,7 +25,12 @@ function Button({
   cipher = false,
   onPointerEnter,
   ...props
-}: React.ComponentProps<typeof SdkButton> & { tone?: Tone; size?: Size; icon?: boolean; cipher?: boolean }) {
+}: React.ComponentProps<typeof SdkButton> & {
+  tone?: Tone
+  size?: Size
+  icon?: boolean
+  cipher?: boolean
+}) {
   return (
     <SdkButton
       data-kit="button"
@@ -35,10 +40,15 @@ function Button({
       data-size={size}
       data-icon={icon ? "" : undefined}
       data-cipher={cipher ? "" : undefined}
-      onPointerEnter={cipher ? event => {
-        onPointerEnter?.(event)
-        if (!event.defaultPrevented && event.pointerType !== "touch") playButtonCipher(event.currentTarget)
-      } : onPointerEnter}
+      onPointerEnter={
+        cipher
+          ? (event) => {
+              onPointerEnter?.(event)
+              if (!event.defaultPrevented && event.pointerType !== "touch")
+                playButtonCipher(event.currentTarget)
+            }
+          : onPointerEnter
+      }
       {...props}
     />
   )

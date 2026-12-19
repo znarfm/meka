@@ -43,8 +43,11 @@
     transition: transform var(--cy-t-slow) var(--cy-ease-snap);
   }
 
-  [data-skin="cyber"] [data-kit="holo-card"][data-live] > [data-kit="holo-card-tilt"] {
-    transform: rotateX(calc(var(--holo-y, 0) * -1 * var(--holo-tilt))) rotateY(calc(var(--holo-x, 0) * var(--holo-tilt)));
+  [data-skin="cyber"]
+    [data-kit="holo-card"][data-live]
+    > [data-kit="holo-card-tilt"] {
+    transform: rotateX(calc(var(--holo-y, 0) * -1 * var(--holo-tilt)))
+      rotateY(calc(var(--holo-x, 0) * var(--holo-tilt)));
     transition: transform var(--cy-t) var(--cy-ease-out);
     will-change: transform;
   }
@@ -67,8 +70,14 @@
     inset: 0;
     pointer-events: none;
     opacity: calc(1 - var(--holo-n) * 0.22);
-    translate: calc(var(--holo-n) * (var(--_dir) * var(--holo-step) - var(--holo-x, 0) * var(--holo-lift)))
-      calc(var(--holo-n) * (-1 * var(--holo-step) - var(--holo-y, 0) * var(--holo-lift)));
+    translate: calc(
+        var(--holo-n) *
+          (var(--_dir) * var(--holo-step) - var(--holo-x, 0) * var(--holo-lift))
+      )
+      calc(
+        var(--holo-n) *
+          (-1 * var(--holo-step) - var(--holo-y, 0) * var(--holo-lift))
+      );
     transition: translate var(--cy-t) var(--cy-ease-out);
   }
 
@@ -76,8 +85,11 @@
      can't truly stand off the surface in 3D. It slides toward the pointer
      instead, by as much as a raised thing would appear to once the surface
      has turned, which works at any depth of nesting. */
-  [data-skin="cyber"] [data-kit="holo-card"] :is([data-depth], [data-kit="holo-layer"]) {
-    translate: calc(var(--holo-x, 0) * var(--holo-depth, 1) * var(--holo-lift)) calc(var(--holo-y, 0) * var(--holo-depth, 1) * var(--holo-lift));
+  [data-skin="cyber"]
+    [data-kit="holo-card"]
+    :is([data-depth], [data-kit="holo-layer"]) {
+    translate: calc(var(--holo-x, 0) * var(--holo-depth, 1) * var(--holo-lift))
+      calc(var(--holo-y, 0) * var(--holo-depth, 1) * var(--holo-lift));
     transition: translate var(--cy-t) var(--cy-ease-out);
   }
 
@@ -108,7 +120,13 @@
     overflow: hidden;
     container-type: size;
     pointer-events: none;
-    clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--holo-cut)), calc(100% - var(--holo-cut)) 100%, 0 100%);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% calc(100% - var(--holo-cut)),
+      calc(100% - var(--holo-cut)) 100%,
+      0 100%
+    );
     mix-blend-mode: screen;
     opacity: 0;
     transition: opacity var(--cy-t-slow) linear;
@@ -117,7 +135,11 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: radial-gradient(closest-side, color-mix(in srgb, var(--cy-signal) 20%, transparent), transparent);
+      background: radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--cy-signal) 20%, transparent),
+        transparent
+      );
       translate: calc(var(--holo-x, 0) * 50cqw) calc(var(--holo-y, 0) * 50cqh);
       transition: translate var(--cy-t) var(--cy-ease-out);
     }
@@ -138,7 +160,9 @@
     }
   }
 
-  [data-skin="cyber"] [data-kit="holo-card"][data-live] [data-kit="holo-card-sheen"] {
+  [data-skin="cyber"]
+    [data-kit="holo-card"][data-live]
+    [data-kit="holo-card-sheen"] {
     opacity: 1;
   }
 

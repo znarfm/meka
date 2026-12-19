@@ -41,7 +41,13 @@ function Badge({
       data-variant={counted ? "count" : status ? "status" : undefined}
       {...props}
     >
-      {status && !counted && <span data-kit="badge-lamp" data-live={live ? "" : undefined} aria-hidden />}
+      {status && !counted && (
+        <span
+          data-kit="badge-lamp"
+          data-live={live ? "" : undefined}
+          aria-hidden
+        />
+      )}
       {counted ? (count > max ? `${max}+` : count) : children}
       {label && <span data-sr-only> {label}</span>}
     </span>

@@ -28,7 +28,11 @@
 
     &[data-disabled] {
       --frame-line: var(--cy-line-deco);
-      --frame-image: repeating-linear-gradient(135deg, transparent 0 5px, var(--cy-line-deco) 5px 6px);
+      --frame-image: repeating-linear-gradient(
+        135deg,
+        transparent 0 5px,
+        var(--cy-line-deco) 5px 6px
+      );
     }
   }
 
@@ -46,7 +50,8 @@
     left: 0;
     width: var(--segmented-control-indicator-width, 0px);
     height: var(--segmented-control-indicator-height, 0px);
-    translate: var(--segmented-control-indicator-left, 0px) var(--segmented-control-indicator-top, 0px);
+    translate: var(--segmented-control-indicator-left, 0px)
+      var(--segmented-control-indicator-top, 0px);
     pointer-events: none;
     transition: translate var(--cy-t) var(--cy-ease-snap);
 
@@ -122,7 +127,11 @@
 
       /* One segment off in a live track: hatched as well as dimmed. */
       [data-kit="segmented-control"]:not([data-disabled]) > & {
-        background-image: repeating-linear-gradient(135deg, transparent 0 5px, var(--cy-line-deco) 5px 6px);
+        background-image: repeating-linear-gradient(
+          135deg,
+          transparent 0 5px,
+          var(--cy-line-deco) 5px 6px
+        );
       }
     }
 

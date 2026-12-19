@@ -11,7 +11,11 @@ const glyphs = "ABCDEFGHJKLMNPQRSTUVWXYZ0123456789#%&/<>[]{}=+*"
 // GlitchText), since its content is nonsense partway through.
 //
 // Returns a function that stops it and leaves the full text.
-function scramble(node: HTMLElement, text: string, { duration = 480, delay = 0 }: { duration?: number; delay?: number } = {}) {
+function scramble(
+  node: HTMLElement,
+  text: string,
+  { duration = 480, delay = 0 }: { duration?: number; delay?: number } = {}
+) {
   if (!fxFull() || !text) {
     node.textContent = text
     return () => {}
@@ -35,7 +39,8 @@ function scramble(node: HTMLElement, text: string, { duration = 480, delay = 0 }
     for (let i = settled; i < text.length; i++) {
       const ch = text[i]
       if (ch === " " || ch === "\n") out += ch
-      else if (i < settled + 4) out += glyphs[(Math.random() * glyphs.length) | 0]
+      else if (i < settled + 4)
+        out += glyphs[(Math.random() * glyphs.length) | 0]
       else out += " "
     }
     node.textContent = out

@@ -78,8 +78,16 @@ function HoloCard({
       // Measured from layout, not from the turned surface, so the tilt
       // can't feed back into the reading.
       const box = root.getBoundingClientRect()
-      const x = clamp(((pointer.current.x - box.left - card.offsetLeft) / card.offsetWidth) * 2 - 1)
-      const y = clamp(((pointer.current.y - box.top - card.offsetTop) / card.offsetHeight) * 2 - 1)
+      const x = clamp(
+        ((pointer.current.x - box.left - card.offsetLeft) / card.offsetWidth) *
+          2 -
+          1
+      )
+      const y = clamp(
+        ((pointer.current.y - box.top - card.offsetTop) / card.offsetHeight) *
+          2 -
+          1
+      )
       // Where the pointer is on the surface: -1 at the left or the top, 1
       // at the right or the bottom. The stylesheet does the rest.
       root.style.setProperty("--holo-x", x.toFixed(3))
@@ -93,7 +101,13 @@ function HoloCard({
     <div
       data-kit="holo-card"
       data-stack={layers || undefined}
-      style={{ "--holo-tilt": `${tilt}deg`, "--holo-stack": layers, ...style } as React.CSSProperties}
+      style={
+        {
+          "--holo-tilt": `${tilt}deg`,
+          "--holo-stack": layers,
+          ...style,
+        } as React.CSSProperties
+      }
       onPointerMove={track}
       onPointerLeave={(event) => {
         onPointerLeave?.(event)
@@ -110,7 +124,12 @@ function HoloCard({
           <span data-kit="holo-card-ghosts" aria-hidden>
             {/* Farthest first, so nearer ones paint over it. */}
             {Array.from({ length: layers }, (_, index) => (
-              <span key={index} data-kit="holo-card-ghost" data-frame="br" style={{ "--holo-n": layers - index } as React.CSSProperties} />
+              <span
+                key={index}
+                data-kit="holo-card-ghost"
+                data-frame="br"
+                style={{ "--holo-n": layers - index } as React.CSSProperties}
+              />
             ))}
           </span>
         )}
@@ -125,8 +144,18 @@ function HoloCard({
 // depth, sits behind it). It's a block: a transform has nothing to move on
 // an inline box, so give an inline element of your own `display:
 // inline-block` if you tag it with data-depth instead.
-function HoloLayer({ depth = 1, style, ...props }: React.ComponentProps<"div"> & { depth?: number }) {
-  return <div data-kit="holo-layer" style={{ "--holo-depth": depth, ...style } as React.CSSProperties} {...props} />
+function HoloLayer({
+  depth = 1,
+  style,
+  ...props
+}: React.ComponentProps<"div"> & { depth?: number }) {
+  return (
+    <div
+      data-kit="holo-layer"
+      style={{ "--holo-depth": depth, ...style } as React.CSSProperties}
+      {...props}
+    />
+  )
 }
 
 export { HoloCard, HoloLayer }

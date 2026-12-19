@@ -39,7 +39,14 @@
 
   [data-skin="cyber"] :is([data-kit="avatar-frame"], [data-kit="avatar-face"]) {
     position: absolute;
-    clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+    clip-path: polygon(
+      var(--c) 0,
+      100% 0,
+      100% calc(100% - var(--c)),
+      calc(100% - var(--c)) 100%,
+      0 100%,
+      0 var(--c)
+    );
 
     [data-shape="hex"] > &,
     [data-shape="hex"] > * > & {
@@ -69,7 +76,9 @@
   /* A loaded picture is drawn in two tones: greyscale, multiplied onto a
      bright plate of the accent, with scanlines over it. Until it loads, the
      SDK keeps it out of sight with inline styles, which these leave alone. */
-  [data-skin="cyber"] [data-kit="avatar"][data-loading-status="loaded"] [data-kit="avatar-face"] {
+  [data-skin="cyber"]
+    [data-kit="avatar"][data-loading-status="loaded"]
+    [data-kit="avatar-face"] {
     background: color-mix(in srgb, var(--cy-accent) 72%, var(--cy-ink-hi));
 
     &::after {
@@ -77,7 +86,11 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: repeating-linear-gradient(to bottom, transparent 0 2px, color-mix(in srgb, var(--cy-void) 42%, transparent) 2px 3px);
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 2px,
+        color-mix(in srgb, var(--cy-void) 42%, transparent) 2px 3px
+      );
     }
   }
 
@@ -190,7 +203,8 @@
   /* Forced colors drop backgrounds, and the edge here is one: a real border
      takes its place, square. */
   @media (forced-colors: active) {
-    [data-skin="cyber"] :is([data-kit="avatar-frame"], [data-kit="avatar-face"]) {
+    [data-skin="cyber"]
+      :is([data-kit="avatar-frame"], [data-kit="avatar-face"]) {
       clip-path: none;
     }
     [data-skin="cyber"] [data-kit="avatar-frame"] {

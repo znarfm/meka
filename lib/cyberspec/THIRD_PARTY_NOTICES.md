@@ -9,13 +9,13 @@ The recorded audio in `registry/cyber/lib/sound-samples.ts` is **excluded
 from CyberSpec's MIT license**. The following recordings were supplied for
 the project and are embedded as PCM data:
 
-| Recording | Use |
-| --- | --- |
-| `ticking.mp3` | Hover, selection, typing, navigation and continuous adjustment |
-| `moving-slider-to-left.wav` | Increment and decrement |
-| `ES_User Interface, Beep, Button Interaction, Confirm, Small, Bright, Futuristic, Scifi, Variations 02 - Epidemic Sound.mp3` | On and off |
-| `ES_User Interface, Motion, Hitech GUI, Scifi, Interact, Digital, Glitch 01 - Epidemic Sound.mp3` | Modal and drawer transitions |
-| `ES_User Interface, Alert, Futuristic Technology, UI Confirm Tone, Bright 02 - Epidemic Sound.mp3` | Button presses, tab changes and segmented control changes |
+| Recording                                                                                                                    | Use                                                            |
+| ---------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| `ticking.mp3`                                                                                                                | Hover, selection, typing, navigation and continuous adjustment |
+| `moving-slider-to-left.wav`                                                                                                  | Increment and decrement                                        |
+| `ES_User Interface, Beep, Button Interaction, Confirm, Small, Bright, Futuristic, Scifi, Variations 02 - Epidemic Sound.mp3` | On and off                                                     |
+| `ES_User Interface, Motion, Hitech GUI, Scifi, Interact, Digital, Glitch 01 - Epidemic Sound.mp3`                            | Modal and drawer transitions                                   |
+| `ES_User Interface, Alert, Futuristic Technology, UI Confirm Tone, Bright 02 - Epidemic Sound.mp3`                           | Button presses, tab changes and segmented control changes      |
 
 The three Epidemic Sound recordings are from the
 [Epidemic Sound catalog](https://www.epidemicsound.com/sound-effects/).

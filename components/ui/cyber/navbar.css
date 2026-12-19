@@ -25,7 +25,8 @@
     align-items: stretch;
   }
 
-  [data-skin="cyber"] :is([data-kit="navbar-leading"], [data-kit="navbar-trailing"]) {
+  [data-skin="cyber"]
+    :is([data-kit="navbar-leading"], [data-kit="navbar-trailing"]) {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
@@ -229,7 +230,8 @@
       column-gap: 0;
     }
 
-    [data-skin="cyber"] :is([data-kit="navbar-leading"], [data-kit="navbar-trailing"]) {
+    [data-skin="cyber"]
+      :is([data-kit="navbar-leading"], [data-kit="navbar-trailing"]) {
       box-shadow: var(--rule);
     }
 

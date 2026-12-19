@@ -59,7 +59,11 @@
       & [data-kit="key-hint-key"] {
         --key-line: var(--cy-line-ctl);
         --key-fill: var(--cy-panel);
-        --key-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--cy-line-deco) 3px 4px);
+        --key-image: repeating-linear-gradient(
+          135deg,
+          transparent 0 3px,
+          var(--cy-line-deco) 3px 4px
+        );
         color: var(--cy-ink-mute);
       }
     }

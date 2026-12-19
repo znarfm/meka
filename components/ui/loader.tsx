@@ -1,10 +1,21 @@
 "use client"
 
 import * as React from "react"
-import { Progress as SdkProgress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue } from "@ui-sdk/react/progress"
+import {
+  Progress as SdkProgress,
+  ProgressIndicator,
+  ProgressLabel,
+  ProgressTrack,
+  ProgressValue,
+} from "@ui-sdk/react/progress"
 import "@/components/ui/cyber/loader.css"
 
-const bootPhrases = ["Linking…", "Verifying keys…", "Mapping routes…", "Syncing cache…"]
+const bootPhrases = [
+  "Linking…",
+  "Verifying keys…",
+  "Mapping routes…",
+  "Syncing cache…",
+]
 
 // How long one phrase stays up while the progress isn't known. Slow enough
 // that a screen reader can finish one before the next arrives.
@@ -40,7 +51,10 @@ function Loader({
   className,
   style,
   ...props
-}: Omit<React.ComponentProps<typeof SdkProgress>, "children" | "value" | "className" | "style"> & {
+}: Omit<
+  React.ComponentProps<typeof SdkProgress>,
+  "children" | "value" | "className" | "style"
+> & {
   label: string
   value?: number | null
   phrases?: string[]
@@ -62,9 +76,18 @@ function Loader({
 
   // Where the value sits in its range, from 0 to 1. The bar is scaled by
   // this rather than given a width, so it can move without layout.
-  const part = unknown || max <= min ? null : Math.min(1, Math.max(0, (value - min) / (max - min)))
+  const part =
+    unknown || max <= min
+      ? null
+      : Math.min(1, Math.max(0, (value - min) / (max - min)))
   const done = part === 1
-  const phrase = done ? doneLabel : count === 0 ? "" : part == null ? phrases[turn % count] : phrases[Math.min(count - 1, Math.floor(part * count))]
+  const phrase = done
+    ? doneLabel
+    : count === 0
+      ? ""
+      : part == null
+        ? phrases[turn % count]
+        : phrases[Math.min(count - 1, Math.floor(part * count))]
 
   return (
     <div
@@ -83,7 +106,11 @@ function Loader({
           max={max}
           // While there's no number, a screen reader gets a word for the
           // bar's value rather than nothing.
-          getValueLabel={getValueLabel ?? ((current, details) => (current == null ? "In progress" : details.formatted))}
+          getValueLabel={
+            getValueLabel ??
+            ((current, details) =>
+              current == null ? "In progress" : details.formatted)
+          }
           style={{ "--loader-part": part ?? undefined } as React.CSSProperties}
           {...props}
         >

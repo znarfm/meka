@@ -40,7 +40,10 @@ function Separator({
       {/* A separator's name comes from aria-label, so the printed word is
           hidden from assistive technology unless the line itself is. */}
       {drawn && (
-        <span data-kit="separator-label" aria-hidden={decorative ? undefined : true}>
+        <span
+          data-kit="separator-label"
+          aria-hidden={decorative ? undefined : true}
+        >
           {label}
         </span>
       )}

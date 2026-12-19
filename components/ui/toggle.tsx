@@ -7,7 +7,11 @@ import "@/components/ui/cyber/toggle.css"
 
 type Size = "sm" | "md"
 
-function ToggleLabelEffect({ lamp, pressed, disabled }: {
+function ToggleLabelEffect({
+  lamp,
+  pressed,
+  disabled,
+}: {
   lamp: React.RefObject<HTMLSpanElement | null>
   pressed: boolean
   disabled: boolean
@@ -61,18 +65,32 @@ function Toggle({
       // The page plays a sound for every press from what was pressed. This
       // one is a latch, so it says which way it's about to go: the click is
       // heard before the state changes.
-      render={(part, state) => <button {...part} data-sfx={state.pressed ? "off" : "on"} />}
+      render={(part, state) => (
+        <button {...part} data-sfx={state.pressed ? "off" : "on"} />
+      )}
     >
-      {state => <>
-        {icon != null && (
-          <ToggleIcon data-kit="toggle-icon" data-cipher-ignore={cipher ? "" : undefined} mirror={mirror}>
-            {icon}
-          </ToggleIcon>
-        )}
-        {children}
-        <span ref={lamp} data-kit="toggle-lamp" aria-hidden />
-        {cipher && children != null && <ToggleLabelEffect lamp={lamp} pressed={state.pressed} disabled={state.disabled} />}
-      </>}
+      {(state) => (
+        <>
+          {icon != null && (
+            <ToggleIcon
+              data-kit="toggle-icon"
+              data-cipher-ignore={cipher ? "" : undefined}
+              mirror={mirror}
+            >
+              {icon}
+            </ToggleIcon>
+          )}
+          {children}
+          <span ref={lamp} data-kit="toggle-lamp" aria-hidden />
+          {cipher && children != null && (
+            <ToggleLabelEffect
+              lamp={lamp}
+              pressed={state.pressed}
+              disabled={state.disabled}
+            />
+          )}
+        </>
+      )}
     </SdkToggle>
   )
 }

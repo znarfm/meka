@@ -51,7 +51,13 @@ function Panel({
     </>
   )
   return (
-    <section data-kit="panel" data-variant={variant} data-tone={tone} aria-labelledby={id} {...props}>
+    <section
+      data-kit="panel"
+      data-variant={variant}
+      data-tone={tone}
+      aria-labelledby={id}
+      {...props}
+    >
       {code && (
         <span data-kit="panel-code" data-micro aria-hidden>
           {code}
@@ -62,7 +68,10 @@ function Panel({
           {head}
         </header>
       )}
-      <div data-kit="panel-surface" data-frame={variant === "spine" ? "spine br" : "br"}>
+      <div
+        data-kit="panel-surface"
+        data-frame={variant === "spine" ? "spine br" : "br"}
+      >
         {variant === "spine" && <header data-kit="panel-head">{head}</header>}
         <div data-kit="panel-body">{children}</div>
         {footer != null && <footer data-kit="panel-footer">{footer}</footer>}

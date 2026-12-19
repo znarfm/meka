@@ -63,7 +63,9 @@
      panel the band takes the tone at full strength, so the spine is solid
      and the panel being worked in is the lit one. The band is in the
      border, outside the padding box, hence the negative offset. */
-  [data-skin="cyber"] [data-kit="panel"][data-variant="spine"] > [data-kit="panel-surface"] {
+  [data-skin="cyber"]
+    [data-kit="panel"][data-variant="spine"]
+    > [data-kit="panel-surface"] {
     &::before {
       content: "";
       position: absolute;
@@ -188,7 +190,11 @@
       flex: none;
       width: 10px;
       height: 12px;
-      background: repeating-linear-gradient(to right, currentColor 0 2px, transparent 2px 4px);
+      background: repeating-linear-gradient(
+        to right,
+        currentColor 0 2px,
+        transparent 2px 4px
+      );
     }
 
     & [data-kit="panel-title"] {
