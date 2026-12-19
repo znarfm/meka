@@ -1,14 +1,23 @@
 "use client"
 
 import * as React from "react"
-import { Avatar as SdkAvatar, AvatarFallback, AvatarImage } from "@ui-sdk/react/avatar"
+import {
+  Avatar as SdkAvatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@ui-sdk/react/avatar"
 import "@/components/ui/cyber/avatar.css"
 
 type Size = "sm" | "md" | "lg"
 type Shape = "cut" | "hex"
 type Status = "online" | "busy" | "away" | "offline"
 
-const statusWords: Record<Status, string> = { online: "Online", busy: "Busy", away: "Away", offline: "Offline" }
+const statusWords: Record<Status, string> = {
+  online: "Online",
+  busy: "Busy",
+  away: "Away",
+  offline: "Offline",
+}
 
 // A stack sets the size and shape of the portraits inside it.
 const Stack = React.createContext<{ size?: Size; shape?: Shape }>({})
@@ -24,7 +33,8 @@ function initialsOf(name: string) {
 // name. The same name always draws the same ghost, on any machine.
 function scanlines(name: string) {
   let hash = 2166136261
-  for (const char of name) hash = Math.imul(hash ^ char.codePointAt(0)!, 16777619)
+  for (const char of name)
+    hash = Math.imul(hash ^ char.codePointAt(0)!, 16777619)
   // mulberry32: a small generator, seeded by the name's hash.
   const next = () => {
     hash = (hash + 0x6d2b79f5) | 0
@@ -36,12 +46,25 @@ function scanlines(name: string) {
   const bust = [0, 0, 4, 6, 7, 7, 7, 6, 5, 3, 3, 9, 13, 15, 16, 16]
   const lines: { y: number; x: number; width: number; opacity: number }[] = []
   bust.forEach((half, row) => {
-    const reach = half === 0 ? 0 : Math.max(2, half + Math.round(next() * 4 - 2))
+    const reach =
+      half === 0 ? 0 : Math.max(2, half + Math.round(next() * 4 - 2))
     const slip = Math.round(next() * 4 - 2)
     const dropped = next() < 0.12
-    if (reach && !dropped) lines.push({ y: row * 2, x: 16 - reach + slip, width: reach * 2, opacity: 0.35 + next() * 0.65 })
+    if (reach && !dropped)
+      lines.push({
+        y: row * 2,
+        x: 16 - reach + slip,
+        width: reach * 2,
+        opacity: 0.35 + next() * 0.65,
+      })
     // Now and then a line of noise runs the full width, behind the figure.
-    if (next() < 0.3) lines.push({ y: row * 2, x: Math.round(next() * 12), width: 8 + Math.round(next() * 20), opacity: 0.18 })
+    if (next() < 0.3)
+      lines.push({
+        y: row * 2,
+        x: Math.round(next() * 12),
+        width: 8 + Math.round(next() * 20),
+        opacity: 0.18,
+      })
   })
   return lines
 }
@@ -79,14 +102,38 @@ function Avatar({
   const stack = React.useContext(Stack)
   const lines = React.useMemo(() => scanlines(name), [name])
   return (
-    <SdkAvatar data-kit="avatar" data-size={size ?? stack.size ?? "md"} data-shape={shape ?? stack.shape ?? "cut"} {...props}>
+    <SdkAvatar
+      data-kit="avatar"
+      data-size={size ?? stack.size ?? "md"}
+      data-shape={shape ?? stack.shape ?? "cut"}
+      {...props}
+    >
       <span data-kit="avatar-frame">
         <span data-kit="avatar-face">
-          {src && <AvatarImage data-kit="avatar-image" src={src} alt={decorative ? "" : name} />}
+          {src && (
+            <AvatarImage
+              data-kit="avatar-image"
+              src={src}
+              alt={decorative ? "" : name}
+            />
+          )}
           <AvatarFallback data-kit="avatar-fallback">
-            <svg data-kit="avatar-field" viewBox="0 0 32 32" preserveAspectRatio="none" aria-hidden focusable="false">
+            <svg
+              data-kit="avatar-field"
+              viewBox="0 0 32 32"
+              preserveAspectRatio="none"
+              aria-hidden
+              focusable="false"
+            >
               {lines.map((line, index) => (
-                <rect key={index} x={line.x} y={line.y} width={line.width} height={1} opacity={line.opacity} />
+                <rect
+                  key={index}
+                  x={line.x}
+                  y={line.y}
+                  width={line.width}
+                  height={1}
+                  opacity={line.opacity}
+                />
               ))}
             </svg>
             <span data-kit="avatar-initials" aria-hidden>
@@ -96,7 +143,14 @@ function Avatar({
           </AvatarFallback>
         </span>
       </span>
-      {status && <span data-kit="avatar-status" data-status={status} role="img" aria-label={statusLabel ?? statusWords[status]} />}
+      {status && (
+        <span
+          data-kit="avatar-status"
+          data-status={status}
+          role="img"
+          aria-label={statusLabel ?? statusWords[status]}
+        />
+      )}
     </SdkAvatar>
   )
 }
@@ -114,15 +168,27 @@ function AvatarStack({
   shape = "cut",
   children,
   ...props
-}: React.ComponentProps<"div"> & { label: string; max?: number; size?: Size; shape?: Shape }) {
+}: React.ComponentProps<"div"> & {
+  label: string
+  max?: number
+  size?: Size
+  shape?: Shape
+}) {
   const people = React.Children.toArray(children)
   const rest = people.length - max
   const stack = React.useMemo(() => ({ size, shape }), [size, shape])
   return (
     <div data-kit="avatar-stack" role="group" aria-label={label} {...props}>
-      <Stack.Provider value={stack}>{rest > 0 ? people.slice(0, max) : people}</Stack.Provider>
+      <Stack.Provider value={stack}>
+        {rest > 0 ? people.slice(0, max) : people}
+      </Stack.Provider>
       {rest > 0 && (
-        <span data-kit="avatar" data-size={size} data-shape={shape} data-more="">
+        <span
+          data-kit="avatar"
+          data-size={size}
+          data-shape={shape}
+          data-more=""
+        >
           <span data-kit="avatar-frame">
             <span data-kit="avatar-face">
               <span data-kit="avatar-initials" aria-hidden>

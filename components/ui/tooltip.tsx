@@ -1,7 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { Tooltip as SdkTooltip, TooltipContent, TooltipShortcut, TooltipTrigger } from "@ui-sdk/react/tooltip"
+import {
+  Tooltip as SdkTooltip,
+  TooltipContent,
+  TooltipShortcut,
+  TooltipTrigger,
+} from "@ui-sdk/react/tooltip"
 import "@/components/ui/cyber/tooltip.css"
 
 type ContentProps = React.ComponentProps<typeof TooltipContent>
@@ -37,7 +42,15 @@ function Tooltip({
     <SdkTooltip {...props}>
       <TooltipTrigger render={children} />
       {/* A span, so it can sit beside a link inside a paragraph. */}
-      <TooltipContent data-kit="tooltip" data-frame="br" render={<span />} side={side} align={align} sideOffset={6} collisionPadding={8}>
+      <TooltipContent
+        data-kit="tooltip"
+        data-frame="br"
+        render={<span />}
+        side={side}
+        align={align}
+        sideOffset={6}
+        collisionPadding={8}
+      >
         {content}
         <TooltipShortcut data-kit="tooltip-shortcut" />
       </TooltipContent>

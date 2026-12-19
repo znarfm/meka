@@ -17,7 +17,6 @@
     "@google/genai": "^3.11.1",
     "@ui-sdk/core": "0.1.0-beta.5",
     "@ui-sdk/react": "0.1.0-beta.5",
-    "cn": "^0.5.2",
     "html-to-image": "^1.11.13",
     "lucide-react": "1.73.0",
     "next": "16.5.1",
@@ -31,7 +30,6 @@
     "@types/react-dom": "^19",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
-    "shadcn": "^4.24.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

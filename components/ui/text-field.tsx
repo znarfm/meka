@@ -1,7 +1,12 @@
 "use client"
 
 import * as React from "react"
-import { Field, FieldDescription, FieldError, FieldLabel } from "@ui-sdk/react/field"
+import {
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from "@ui-sdk/react/field"
 import { Input, InputClear, InputGroup } from "@ui-sdk/react/input"
 import { X } from "lucide-react"
 import "@/components/ui/cyber/text-field.css"
@@ -19,8 +24,20 @@ import "@/components/ui/cyber/text-field.css"
 //
 // Everything else goes to the input, so `value`, `onValueChange`, `name` and
 // a `controller` work as they do on the SDK's own.
-function Group({ clearable, label, children }: { clearable?: boolean; label: string; children: React.ReactNode }) {
-  const frame = { "data-kit": "control", "data-frame": "br", "data-frame-focus": "within" }
+function Group({
+  clearable,
+  label,
+  children,
+}: {
+  clearable?: boolean
+  label: string
+  children: React.ReactNode
+}) {
+  const frame = {
+    "data-kit": "control",
+    "data-frame": "br",
+    "data-frame-focus": "within",
+  }
   if (!clearable) return <div {...frame}>{children}</div>
   return (
     <InputGroup {...frame} role="group" aria-label={`${label} field`}>
@@ -50,7 +67,11 @@ function TextField({
   clearable?: boolean
 }) {
   return (
-    <Field data-kit="field" disabled={disabled} invalid={error ? true : undefined}>
+    <Field
+      data-kit="field"
+      disabled={disabled}
+      invalid={error ? true : undefined}
+    >
       <div data-kit="text-field-head">
         <FieldLabel data-kit="label">{label}</FieldLabel>
         {required && (
@@ -70,10 +91,20 @@ function TextField({
           </span>
         )}
         {prefix && <span data-kit="control-icon">{prefix}</span>}
-        <Input data-kit="text-field" spellCheck={false} required={required} {...props} />
+        <Input
+          data-kit="text-field"
+          spellCheck={false}
+          required={required}
+          {...props}
+        />
         {suffix && <span data-kit="control-icon">{suffix}</span>}
         {clearable && (
-          <InputClear data-kit="text-field-clear" data-frame="br" data-press-flash="" aria-label={`Clear ${label}`}>
+          <InputClear
+            data-kit="text-field-clear"
+            data-frame="br"
+            data-press-flash=""
+            aria-label={`Clear ${label}`}
+          >
             <X aria-hidden />
           </InputClear>
         )}

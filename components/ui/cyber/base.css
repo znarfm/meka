@@ -165,13 +165,32 @@
     background-origin: border-box;
     background-repeat: no-repeat;
     background-image:
-      linear-gradient(to top left, transparent var(--_edge), var(--_line) calc(50% - var(--_w))),
-      linear-gradient(to top right, transparent var(--_edge), var(--_line) calc(50% - var(--_w))),
-      linear-gradient(to bottom right, transparent var(--_edge), var(--_line) calc(50% - var(--_w))),
-      linear-gradient(to bottom left, transparent var(--_edge), var(--_line) calc(50% - var(--_w))),
-      linear-gradient(45deg, transparent calc(var(--_notch-edge) - 0.5px), var(--_line) var(--_notch-edge)),
-      linear-gradient(var(--_line), var(--_line)),
-      var(--frame-image, none);
+      linear-gradient(
+        to top left,
+        transparent var(--_edge),
+        var(--_line) calc(50% - var(--_w))
+      ),
+      linear-gradient(
+        to top right,
+        transparent var(--_edge),
+        var(--_line) calc(50% - var(--_w))
+      ),
+      linear-gradient(
+        to bottom right,
+        transparent var(--_edge),
+        var(--_line) calc(50% - var(--_w))
+      ),
+      linear-gradient(
+        to bottom left,
+        transparent var(--_edge),
+        var(--_line) calc(50% - var(--_w))
+      ),
+      linear-gradient(
+        45deg,
+        transparent calc(var(--_notch-edge) - 0.5px),
+        var(--_line) var(--_notch-edge)
+      ),
+      linear-gradient(var(--_line), var(--_line)), var(--frame-image, none);
     background-position:
       left top,
       right 0 top var(--_n),
@@ -251,7 +270,11 @@
       position: absolute;
       inset: 0;
       pointer-events: none;
-      background: repeating-linear-gradient(to bottom, transparent 0 2px, rgb(0 0 0 / 0.28) 2px 3px);
+      background: repeating-linear-gradient(
+        to bottom,
+        transparent 0 2px,
+        rgb(0 0 0 / 0.28) 2px 3px
+      );
       opacity: calc(0.75 * var(--cy-fx) * (1 - var(--cy-crt-screen, 0)));
       mix-blend-mode: multiply;
     }
@@ -271,7 +294,8 @@
       pointer-events: none;
       background: var(--cy-line-ctl);
       opacity: 0.7;
-      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M8.5 12h7M12 8.5v7' stroke='%23000' stroke-width='1' fill='none'/%3E%3C/svg%3E") 0 0 / 24px 24px;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M8.5 12h7M12 8.5v7' stroke='%23000' stroke-width='1' fill='none'/%3E%3C/svg%3E")
+        0 0 / 24px 24px;
     }
   }
 

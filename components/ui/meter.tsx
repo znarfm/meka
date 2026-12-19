@@ -1,7 +1,13 @@
 "use client"
 
 import * as React from "react"
-import { Meter as SdkMeter, MeterIndicator, MeterLabel, MeterTrack, MeterValue } from "@ui-sdk/react/meter"
+import {
+  Meter as SdkMeter,
+  MeterIndicator,
+  MeterLabel,
+  MeterTrack,
+  MeterValue,
+} from "@ui-sdk/react/meter"
 import "@/components/ui/cyber/meter.css"
 
 type Status = "low" | "high"
@@ -42,12 +48,23 @@ function Meter({
   highLabel?: string
   segments?: number
 }) {
-  const status: Status | undefined = high != null && value >= high ? "high" : low != null && value <= low ? "low" : undefined
-  const word = status === "high" ? highLabel : status === "low" ? lowLabel : undefined
+  const status: Status | undefined =
+    high != null && value >= high
+      ? "high"
+      : low != null && value <= low
+        ? "low"
+        : undefined
+  const word =
+    status === "high" ? highLabel : status === "low" ? lowLabel : undefined
   const fraction = format == null
   // Where a threshold sits along the track, as a percentage of the range.
-  const at = (point: number) => `${Math.min(100, Math.max(0, ((point - min) / (max - min || 1)) * 100))}%`
-  const marks = { "--segments": segments, "--low": low != null ? at(low) : undefined, "--high": high != null ? at(high) : undefined }
+  const at = (point: number) =>
+    `${Math.min(100, Math.max(0, ((point - min) / (max - min || 1)) * 100))}%`
+  const marks = {
+    "--segments": segments,
+    "--low": low != null ? at(low) : undefined,
+    "--high": high != null ? at(high) : undefined,
+  }
 
   return (
     <SdkMeter
@@ -61,9 +78,22 @@ function Meter({
       // reading from the gauge itself: the range and the word go in there too.
       getValueLabel={
         getValueLabel ??
-        ((current, details) => [fraction ? `${details.formatted} of ${details.max}` : details.formatted, word].filter(Boolean).join(", "))
+        ((_current, details) =>
+          [
+            fraction
+              ? `${details.formatted} of ${details.max}`
+              : details.formatted,
+            word,
+          ]
+            .filter(Boolean)
+            .join(", "))
       }
-      style={(state) => ({ ...marks, ...(typeof style === "function" ? style(state) : style) }) as React.CSSProperties}
+      style={(state) =>
+        ({
+          ...marks,
+          ...(typeof style === "function" ? style(state) : style),
+        }) as React.CSSProperties
+      }
       {...props}
     >
       <span data-kit="meter-head">
@@ -83,8 +113,20 @@ function Meter({
       </MeterTrack>
       {(low != null || high != null) && (
         <span data-kit="meter-scale" aria-hidden>
-          {low != null && <span data-kit="meter-tick" data-at="low" data-passed={value <= low ? "" : undefined} />}
-          {high != null && <span data-kit="meter-tick" data-at="high" data-passed={value >= high ? "" : undefined} />}
+          {low != null && (
+            <span
+              data-kit="meter-tick"
+              data-at="low"
+              data-passed={value <= low ? "" : undefined}
+            />
+          )}
+          {high != null && (
+            <span
+              data-kit="meter-tick"
+              data-at="high"
+              data-passed={value >= high ? "" : undefined}
+            />
+          )}
         </span>
       )}
     </SdkMeter>

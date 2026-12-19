@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { fxLevel, onFxChange, type FxLevel } from "@/lib/fx"
+import { useFxLevel } from "@/lib/use-fx-level"
 
 const BG_IMAGES = [
   "/bg/bg-1.webp",
@@ -16,11 +16,7 @@ const ROTATE_MS = 5000
 export function RotatingBackground() {
   const [activeIndex, setActiveIndex] = React.useState(0)
   const [readyFor, setReadyFor] = React.useState<number | null>(null)
-  const currentFx = React.useSyncExternalStore(
-    onFxChange,
-    fxLevel,
-    () => "full" as FxLevel
-  )
+  const currentFx = useFxLevel()
   const moving = currentFx !== "off"
   const ready = readyFor === activeIndex
 

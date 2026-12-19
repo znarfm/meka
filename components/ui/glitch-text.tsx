@@ -32,7 +32,9 @@ function GlitchText({
     const node = visible.current
     if (!node) return
     stop.current()
-    stop.current = scramble(node, children, { duration: duration ?? Math.min(900, 220 + children.length * 22) })
+    stop.current = scramble(node, children, {
+      duration: duration ?? Math.min(900, 220 + children.length * 22),
+    })
     burst(node.parentElement!, 300)
   }, [children, duration])
 
@@ -53,7 +55,7 @@ function GlitchText({
         observer.disconnect()
         run()
       },
-      { threshold: 0.4 },
+      { threshold: 0.4 }
     )
     observer.observe(node)
     return () => {
@@ -64,7 +66,11 @@ function GlitchText({
 
   const Root = Tag as "span"
   return (
-    <Root data-kit="glitch-text" onPointerEnter={decode === "hover" ? run : undefined} {...props}>
+    <Root
+      data-kit="glitch-text"
+      onPointerEnter={decode === "hover" ? run : undefined}
+      {...props}
+    >
       <span data-sr-only>{children}</span>
       <span ref={visible} data-kit="glitch-text-visible" aria-hidden>
         {children}

@@ -82,7 +82,11 @@
 
     &[data-disabled] {
       border-color: var(--cy-line-deco);
-      background: repeating-linear-gradient(90deg, transparent 0 3px, var(--cy-line-deco) 3px 4px);
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0 3px,
+        var(--cy-line-deco) 3px 4px
+      );
       cursor: not-allowed;
     }
   }
@@ -104,7 +108,8 @@
     }
 
     @media (hover: hover) {
-      [data-kit="radio-row"]:hover &[data-unchecked]:not([data-disabled], [data-readonly]) {
+      [data-kit="radio-row"]:hover
+        &[data-unchecked]:not([data-disabled], [data-readonly]) {
         opacity: 0.45;
         scale: 1;
       }

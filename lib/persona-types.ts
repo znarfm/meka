@@ -2,6 +2,14 @@ export type Chronotype = "night" | "day"
 
 export type BadgeMode = "lite" | "overdrive"
 
+export function isChronotype(value: unknown): value is Chronotype {
+  return value === "night" || value === "day"
+}
+
+export function isBadgeMode(value: unknown): value is BadgeMode {
+  return value === "lite" || value === "overdrive"
+}
+
 export interface PersonaInput {
   name: string
   hobbies: string[]

@@ -205,7 +205,12 @@
     pointer-events: none;
     user-select: none;
     background:
-      radial-gradient(ellipse at 50% 48%, transparent 54%, rgb(var(--cy-crt-shadow-rgb, 2 3 8) / 0.035) 78%, rgb(var(--cy-crt-shadow-rgb, 2 3 8) / 0.1) 100%),
+      radial-gradient(
+        ellipse at 50% 48%,
+        transparent 54%,
+        rgb(var(--cy-crt-shadow-rgb, 2 3 8) / 0.035) 78%,
+        rgb(var(--cy-crt-shadow-rgb, 2 3 8) / 0.1) 100%
+      ),
       repeating-linear-gradient(
         to bottom,
         rgb(0 0 0 / 0.08) 0 1px,
@@ -228,7 +233,12 @@
   }
 
   /* A press flashes any pressable frame that asks for it. */
-  [data-skin="cyber"] [data-press-flash]:active:not(:disabled, [data-disabled], [aria-disabled="true"]) {
+  [data-skin="cyber"]
+    [data-press-flash]:active:not(
+      :disabled,
+      [data-disabled],
+      [aria-disabled="true"]
+    ) {
     animation: var(--cy-fx-flash) 220ms var(--cy-ease-snap);
   }
 
@@ -243,7 +253,9 @@
   }
   [data-skin="cyber"] [data-agent-touch][data-frame] {
     outline: none;
-    box-shadow: inset 0 0 0 1px var(--cy-signal), inset 0 0 18px color-mix(in srgb, var(--cy-signal) 35%, transparent);
+    box-shadow:
+      inset 0 0 0 1px var(--cy-signal),
+      inset 0 0 18px color-mix(in srgb, var(--cy-signal) 35%, transparent);
   }
 }
 
@@ -269,7 +281,9 @@
       white-space: pre;
     }
   }
-  [data-skin="cyber"] [data-decoding] :is([data-cipher-ignore], [aria-hidden="true"]) {
+  [data-skin="cyber"]
+    [data-decoding]
+    :is([data-cipher-ignore], [aria-hidden="true"]) {
     -webkit-text-fill-color: currentColor;
   }
   [data-skin="cyber"] [data-cipher-frame] {
@@ -281,7 +295,10 @@
      Each band inherits this key's tone, cuts, notch and dimensions. The
      original children and hit target stay in place while the bands shear. */
   @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    [data-skin="cyber"] [data-frame][data-cipher-tear]:not([data-kit="button"]:is(:active, :focus-visible)) {
+    [data-skin="cyber"]
+      [data-frame][data-cipher-tear]:not(
+        [data-kit="button"]:is(:active, :focus-visible)
+      ) {
       --cipher-shift: clamp(1px, 2%, 3px);
       --cipher-lift: 0px;
 
@@ -294,12 +311,16 @@
         border-image: linear-gradient(transparent, transparent) 1;
       }
 
-      &[data-cipher-tear="3"] { --cipher-shift: clamp(-6px, -6%, -2px); }
+      &[data-cipher-tear="3"] {
+        --cipher-shift: clamp(-6px, -6%, -2px);
+      }
       &[data-cipher-tear="4"] {
         --cipher-shift: clamp(3px, 9%, 9px);
         --cipher-lift: -1px;
       }
-      &[data-cipher-tear="5"] { --cipher-shift: clamp(-5px, -5%, -2px); }
+      &[data-cipher-tear="5"] {
+        --cipher-shift: clamp(-5px, -5%, -2px);
+      }
 
       & > [data-cipher-frame] {
         display: block;
@@ -311,9 +332,14 @@
           position: absolute;
           inset: 0;
           /* The frame owns clip-path; a mask slices its paint after clipping. */
-          mask-image: linear-gradient(to bottom,
-            transparent var(--band-top), #000 var(--band-top) var(--band-bottom), transparent var(--band-bottom));
-          translate: calc(var(--band-shift) * var(--cipher-shift)) var(--band-lift, 0px);
+          mask-image: linear-gradient(
+            to bottom,
+            transparent var(--band-top),
+            #000 var(--band-top) var(--band-bottom),
+            transparent var(--band-bottom)
+          );
+          translate: calc(var(--band-shift) * var(--cipher-shift))
+            var(--band-lift, 0px);
         }
 
         /* Selection echoes just the edge inside the control's original clip.
@@ -379,7 +405,11 @@
     outline: none;
   }
 
-  [data-skin="cyber"] :is([data-frame]:focus-visible, [data-frame][data-frame-focus="within"]:has(:focus-visible)) {
+  [data-skin="cyber"]
+    :is(
+      [data-frame]:focus-visible,
+      [data-frame][data-frame-focus="within"]:has(:focus-visible)
+    ) {
     --_line: var(--frame-focus, var(--cy-signal));
     --_w: 2px;
     outline: none;
@@ -424,7 +454,8 @@
       border-color: CanvasText;
     }
     [data-skin="cyber"] :focus-visible,
-    [data-skin="cyber"] [data-frame][data-frame-focus="within"]:has(:focus-visible) {
+    [data-skin="cyber"]
+      [data-frame][data-frame-focus="within"]:has(:focus-visible) {
       outline: 2px solid Highlight;
       outline-offset: 2px;
       box-shadow: none;

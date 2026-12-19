@@ -31,7 +31,11 @@
       padding: 24px;
       overflow: hidden;
       background:
-        radial-gradient(ellipse 60% 50% at 50% 45%, color-mix(in srgb, var(--cy-accent) 8%, transparent), transparent),
+        radial-gradient(
+          ellipse 60% 50% at 50% 45%,
+          color-mix(in srgb, var(--cy-accent) 8%, transparent),
+          transparent
+        ),
         var(--cy-void);
     }
   }
@@ -82,7 +86,10 @@
   }
 
   /* Done: the core stops breathing and reads as a value. */
-  [data-skin="cyber"] [data-kit="loader"][data-state="complete"] [data-kit="loader-mark"] [data-part="core"] {
+  [data-skin="cyber"]
+    [data-kit="loader"][data-state="complete"]
+    [data-kit="loader-mark"]
+    [data-part="core"] {
     fill: var(--cy-signal);
     animation: none;
   }
@@ -153,14 +160,24 @@
     /* Unknown: the bar is dashed from end to end, and a highlight crosses
        it. With effects off the dashes stay, and so does the status line. */
     &[data-indeterminate] {
-      background: repeating-linear-gradient(to right, var(--cy-accent) 0 6px, transparent 6px 10px);
+      background: repeating-linear-gradient(
+        to right,
+        var(--cy-accent) 0 6px,
+        transparent 6px 10px
+      );
 
       &::after {
         content: "";
         position: absolute;
         inset: 0;
         /* Parked out of view until the sweep runs. */
-        background: linear-gradient(90deg, transparent, var(--cy-ink-hi) 50%, transparent) 150% 0 / 300% 100% no-repeat;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            var(--cy-ink-hi) 50%,
+            transparent
+          )
+          150% 0 / 300% 100% no-repeat;
         animation: var(--cy-fx-sweep) 1.6s linear infinite;
       }
     }
@@ -210,11 +227,15 @@
     }
   }
 
-  [data-skin="cyber"] [data-kit="loader"][data-state="indeterminate"] [data-kit="loader-status"] {
+  [data-skin="cyber"]
+    [data-kit="loader"][data-state="indeterminate"]
+    [data-kit="loader-status"] {
     grid-column: 1 / -1;
   }
 
-  [data-skin="cyber"] [data-kit="loader"][data-state="complete"] [data-kit="loader-status"] {
+  [data-skin="cyber"]
+    [data-kit="loader"][data-state="complete"]
+    [data-kit="loader-status"] {
     color: var(--cy-ink-hi);
 
     &::after {

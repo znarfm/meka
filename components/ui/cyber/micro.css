@@ -46,16 +46,36 @@
     color: var(--cy-line-ctl);
     opacity: 0.75;
     background:
-      repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px calc(var(--ruler-step) * 5)) left bottom / 100% 100% no-repeat,
-      repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px var(--ruler-step)) left bottom / 100% 3px no-repeat;
+      repeating-linear-gradient(
+          to right,
+          currentColor 0 1px,
+          transparent 1px calc(var(--ruler-step) * 5)
+        )
+        left bottom / 100% 100% no-repeat,
+      repeating-linear-gradient(
+          to right,
+          currentColor 0 1px,
+          transparent 1px var(--ruler-step)
+        )
+        left bottom / 100% 3px no-repeat;
     pointer-events: none;
 
     &[data-vertical] {
       width: 7px;
       height: 100%;
       background:
-        repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px calc(var(--ruler-step) * 5)) left top / 100% 100% no-repeat,
-        repeating-linear-gradient(to bottom, currentColor 0 1px, transparent 1px var(--ruler-step)) left top / 3px 100% no-repeat;
+        repeating-linear-gradient(
+            to bottom,
+            currentColor 0 1px,
+            transparent 1px calc(var(--ruler-step) * 5)
+          )
+          left top / 100% 100% no-repeat,
+        repeating-linear-gradient(
+            to bottom,
+            currentColor 0 1px,
+            transparent 1px var(--ruler-step)
+          )
+          left top / 3px 100% no-repeat;
     }
   }
 

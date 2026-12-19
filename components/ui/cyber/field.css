@@ -89,7 +89,11 @@
 
     &:is([data-disabled], :has(:disabled)) {
       --frame-line: var(--cy-line-deco);
-      --frame-image: repeating-linear-gradient(135deg, transparent 0 5px, var(--cy-line-deco) 5px 6px);
+      --frame-image: repeating-linear-gradient(
+        135deg,
+        transparent 0 5px,
+        var(--cy-line-deco) 5px 6px
+      );
       color: var(--cy-ink-mute);
       cursor: not-allowed;
     }

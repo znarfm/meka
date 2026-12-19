@@ -57,12 +57,20 @@
     height: 10px;
     container-type: inline-size;
     background: var(--cy-line-deco);
-    mask-image: repeating-linear-gradient(to right, var(--on) 0 calc(var(--seg) - var(--gap)), transparent calc(var(--seg) - var(--gap)) var(--seg));
+    mask-image: repeating-linear-gradient(
+      to right,
+      var(--on) 0 calc(var(--seg) - var(--gap)),
+      transparent calc(var(--seg) - var(--gap)) var(--seg)
+    );
     mask-size: calc(100% + var(--gap)) 100%;
     mask-repeat: no-repeat;
 
     &:dir(rtl) {
-      mask-image: repeating-linear-gradient(to left, var(--on) 0 calc(var(--seg) - var(--gap)), transparent calc(var(--seg) - var(--gap)) var(--seg));
+      mask-image: repeating-linear-gradient(
+        to left,
+        var(--on) 0 calc(var(--seg) - var(--gap)),
+        transparent calc(var(--seg) - var(--gap)) var(--seg)
+      );
       mask-position: right;
     }
   }
@@ -96,13 +104,23 @@
        effects off the hatching stays, and so does the word above it. */
     &[data-indeterminate] {
       min-width: 100%;
-      background: repeating-linear-gradient(135deg, var(--cy-accent) 0 2px, transparent 2px 5px);
+      background: repeating-linear-gradient(
+        135deg,
+        var(--cy-accent) 0 2px,
+        transparent 2px 5px
+      );
 
       &::after {
         inset: 0;
         width: auto;
         /* Parked out of view until the sweep runs. */
-        background: linear-gradient(90deg, transparent, var(--cy-ink-hi) 50%, transparent) 150% 0 / 300% 100% no-repeat;
+        background: linear-gradient(
+            90deg,
+            transparent,
+            var(--cy-ink-hi) 50%,
+            transparent
+          )
+          150% 0 / 300% 100% no-repeat;
         animation: var(--cy-fx-sweep) 1.6s linear infinite;
       }
     }
@@ -152,12 +170,22 @@
 
       &[data-indeterminate] {
         min-width: 100%;
-        background: repeating-linear-gradient(to right, var(--cy-ink) 0 6px, transparent 6px 10px);
+        background: repeating-linear-gradient(
+          to right,
+          var(--cy-ink) 0 6px,
+          transparent 6px 10px
+        );
 
         &::after {
           inset: 0;
           width: auto;
-          background: linear-gradient(90deg, transparent, var(--cy-ink-hi) 50%, transparent) 150% 0 / 300% 100% no-repeat;
+          background: linear-gradient(
+              90deg,
+              transparent,
+              var(--cy-ink-hi) 50%,
+              transparent
+            )
+            150% 0 / 300% 100% no-repeat;
           animation: var(--cy-fx-sweep) 1.6s linear infinite;
         }
       }
