@@ -14,10 +14,11 @@ import { Panel } from "@/components/ui/panel"
 import { SegmentedControl } from "@/components/ui/segmented-control"
 import { Separator } from "@/components/ui/separator"
 import { notify } from "@/components/ui/toaster"
-import type {
-  BadgeMode,
-  Chronotype,
-  GeneratedBadgeResponse,
+import {
+  isBadgeMode,
+  type BadgeMode,
+  type Chronotype,
+  type GeneratedBadgeResponse,
 } from "@/lib/persona-types"
 
 interface BadgeCardProps {
@@ -88,9 +89,7 @@ export function BadgeCard({
           label="Badge mode"
           value={mode}
           onValueChange={(next) => {
-            if (next === "lite" || next === "overdrive") {
-              onModeChange(next)
-            }
+            if (isBadgeMode(next)) onModeChange(next)
           }}
           options={[
             { value: "lite", label: "Lite" },

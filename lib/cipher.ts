@@ -72,7 +72,7 @@ function paintLabels(target: HTMLElement, layer: HTMLElement) {
   return runs
 }
 
-function play(target: HTMLElement, mode: "button" | "text" | "edge"): () => void {
+function play(target: HTMLElement, mode: "button" | "text"): () => void {
   active.get(target)?.()
   const skin = target.closest('[data-skin="cyber"]')
   const motion = matchMedia("(prefers-reduced-motion: no-preference) and (forced-colors: none)")
@@ -91,14 +91,12 @@ function play(target: HTMLElement, mode: "button" | "text" | "edge"): () => void
   }
   const runs = ink ? paintLabels(target, ink) : []
   if (mode !== "text") {
-    bands = makeLayer(target, "data-cipher-frame", mode === "edge" ? "edge" : "full")
+    bands = makeLayer(target, "data-cipher-frame", "full")
     const edge = document.createElement("i")
     edge.dataset.frame = target.dataset.frame ?? ""
     for (let i = 0; i < 4; i++) bands.append(edge.cloneNode())
-    if (mode !== "edge") {
-      edge.dataset.cipherEdge = ""
-      bands.append(edge)
-    }
+    edge.dataset.cipherEdge = ""
+    bands.append(edge)
   }
 
   let frame = 0
@@ -149,10 +147,6 @@ function play(target: HTMLElement, mode: "button" | "text" | "edge"): () => void
 
 export function playCipherText(target: HTMLElement) {
   return play(target, "text")
-}
-
-export function playCipherEdge(target: HTMLElement) {
-  return play(target, "edge")
 }
 
 export function playButtonCipher(target: HTMLElement) {

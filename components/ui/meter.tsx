@@ -61,7 +61,7 @@ function Meter({
       // reading from the gauge itself: the range and the word go in there too.
       getValueLabel={
         getValueLabel ??
-        ((current, details) => [fraction ? `${details.formatted} of ${details.max}` : details.formatted, word].filter(Boolean).join(", "))
+        ((_current, details) => [fraction ? `${details.formatted} of ${details.max}` : details.formatted, word].filter(Boolean).join(", "))
       }
       style={(state) => ({ ...marks, ...(typeof style === "function" ? style(state) : style) }) as React.CSSProperties}
       {...props}

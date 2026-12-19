@@ -47,10 +47,6 @@ function haptic(kind: Haptic) {
   else if (hasSwitch()) tapSwitch()
 }
 
-// Whether a value moving from `from` to `to` crosses into another step of
-// `size`, for controls that slide through many values and tick at each.
-const crosses = (from: number, to: number, size: number) => Math.floor(from / size) !== Math.floor(to / size)
-
 const disabled = ':disabled, [aria-disabled="true"], [data-disabled]'
 const presses: [string, Haptic][] = [
   ['[role="switch"], [role="checkbox"], [role="menuitemcheckbox"]', "medium"],
@@ -76,5 +72,5 @@ function installHaptics() {
   )
 }
 
-export { crosses, haptic, installHaptics }
+export { haptic, installHaptics }
 export type { Haptic }

@@ -3,7 +3,7 @@
 // loaded on demand, so visitors with sound off don't download ~600KB of
 // samples before the app can hydrate.
 //
-// Sound is off until someone turns it on, and the choice is remembered.
+// Sound starts off unless the stored preference enables it.
 // `sfx(voice)` plays one; components call it from their handlers, and
 // `installSound()` also plays the common ones from page-wide listeners, so a
 // plain button, option or tab sounds without any code of its own.
@@ -34,31 +34,6 @@ let enabled = false
 try {
   enabled = typeof localStorage !== "undefined" && localStorage.getItem(storageKey) === "on"
 } catch {}
-const listeners = new Set<(on: boolean) => void>()
-
-const soundEnabled = () => enabled
-
-function setSoundEnabled(on: boolean) {
-  enabled = on
-  try {
-    localStorage.setItem(storageKey, on ? "on" : "off")
-  } catch {}
-  if (on) unlock()
-  else {
-    stopAdjustments()
-    for (const stop of modalPlayback.values()) stop()
-  }
-  if (ctx && master) master.gain.setValueAtTime(on ? 0.5 : 0, ctx.currentTime)
-  listeners.forEach((listener) => listener(on))
-}
-
-function onSoundChange(listener: (on: boolean) => void) {
-  listeners.add(listener)
-  return () => {
-    listeners.delete(listener)
-  }
-}
-
 let ctx: AudioContext | null = null
 let master: GainNode | null = null
 let noise: AudioBuffer | null = null
@@ -70,7 +45,6 @@ const reversedSamples = {
 type SoundSamples = typeof import("@/lib/sound-samples")["soundSamples"]
 type Sample = keyof SoundSamples | keyof typeof reversedSamples
 const buffers = new Map<Sample, AudioBuffer>()
-const adjustments = new Set<() => void>()
 const modalPlayback = new Map<Element, () => void>()
 let soundSamples: SoundSamples | null = null
 let samplesPromise: Promise<SoundSamples> | null = null
@@ -83,10 +57,6 @@ function loadSamples() {
     return loaded
   })
   return samplesPromise
-}
-
-function stopAdjustments() {
-  for (const stop of adjustments) stop()
 }
 
 function sampleBuffer(name: Sample) {
@@ -156,56 +126,6 @@ function modalSample(owner: Element | undefined, opening: boolean): Sample {
     return side === "bottom" || side === "top" ? "drawerCloseShort" : "drawerClose"
   }
   return opening ? "modalOpen" : "modalClose"
-}
-
-// One owner per adjustment control. Only actual accepted movement renews
-// the loop; holding still never leaves it ticking. Stop is also safe to use
-// for unmount, commit, disabled state and cancellation cleanup.
-function createAdjustmentSound() {
-  let source: AudioBufferSourceNode | null = null
-  let gain: GainNode | null = null
-  let idle: ReturnType<typeof setTimeout> | undefined
-  const stop = () => {
-    clearTimeout(idle)
-    idle = undefined
-    adjustments.delete(stop)
-    if (source && gain && ctx) {
-      const ending = source
-      const endingGain = gain
-      endingGain.gain.cancelScheduledValues(ctx.currentTime)
-      endingGain.gain.setValueAtTime(endingGain.gain.value, ctx.currentTime)
-      endingGain.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.004)
-      ending.stop(ctx.currentTime + 0.005)
-      ending.onended = () => {
-        ending.disconnect()
-        endingGain.disconnect()
-      }
-    }
-    source = null
-    gain = null
-  }
-  const move = () => {
-    if (!enabled) return stop()
-    unlock()
-    if (!ctx || !master || ctx.state !== "running") return
-    if (!soundSamples) {
-      void loadSamples()
-      return
-    }
-    if (!source) {
-      source = ctx.createBufferSource()
-      gain = ctx.createGain()
-      source.buffer = sampleBuffer("adjust")
-      source.loop = true
-      gain.gain.value = 0.195
-      source.connect(gain).connect(master)
-      source.start(ctx.currentTime + 0.001)
-      adjustments.add(stop)
-    }
-    clearTimeout(idle)
-    idle = setTimeout(stop, 100)
-  }
-  return { move, stop }
 }
 
 // Browsers only start audio inside a gesture, so the context is made (and
@@ -390,14 +310,8 @@ function voiceFor(el: Element): Voice | null {
 
 function installSound() {
   for (const type of ["pointerdown", "keydown"]) document.addEventListener(type, unlock, { capture: true, passive: true })
-  for (const type of ["pointerup", "pointercancel", "keyup"]) document.addEventListener(type, stopAdjustments, true)
-  window.addEventListener("blur", stopAdjustments)
-  document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") stopAdjustments()
-  }, true)
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState !== "visible") stopAdjustments()
-    else if (enabled && ctx && ctx.state !== "running") ctx.resume().catch(() => {})
+    if (document.visibilityState === "visible" && enabled && ctx && ctx.state !== "running") ctx.resume().catch(() => {})
   })
 
   document.addEventListener(
@@ -538,5 +452,4 @@ function installSound() {
   }).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ["data-open", "data-dragging"] })
 }
 
-export { createAdjustmentSound, installSound, onSoundChange, setSoundEnabled, sfx, soundEnabled }
-export type { Voice }
+export { installSound, sfx }
