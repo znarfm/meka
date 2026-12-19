@@ -25,16 +25,36 @@ function Cyber({
   fx,
   style,
   ...props
-}: React.ComponentProps<"div"> & { accent?: Accent; theme?: "monochrome"; fx?: FxLevel }) {
+}: React.ComponentProps<"div"> & {
+  accent?: Accent
+  theme?: "monochrome"
+  fx?: FxLevel
+}) {
   const level = React.useSyncExternalStore(
     onFxChange,
     fxLevel,
     // On the server the level isn't known; the stylesheet falls back to the
     // system setting until the page hydrates.
-    () => undefined,
+    () => undefined
   )
-  const accentStyle = accent && ({ "--theme-l": accent.l, "--theme-c": accent.c, "--theme-h": accent.h } as React.CSSProperties)
-  return <div suppressHydrationWarning data-skin="cyber" data-theme={theme} data-fx={fx ?? level} data-fx-pinned={fx ? "" : undefined} style={{ ...accentStyle, ...style }} {...props} />
+  const accentStyle =
+    accent &&
+    ({
+      "--theme-l": accent.l,
+      "--theme-c": accent.c,
+      "--theme-h": accent.h,
+    } as React.CSSProperties)
+  return (
+    <div
+      suppressHydrationWarning
+      data-skin="cyber"
+      data-theme={theme}
+      data-fx={fx ?? level}
+      data-fx-pinned={fx ? "" : undefined}
+      style={{ ...accentStyle, ...style }}
+      {...props}
+    />
+  )
 }
 
 export { Cyber }

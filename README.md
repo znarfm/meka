@@ -1,21 +1,34 @@
-# Next.js template
+# MEKA
 
-This is a Next.js template with shadcn/ui.
+Generate a cyberpunk persona badge from a name, hobbies, profession and chronotype.
 
-## Adding components
+Built with Next.js, the [CyberSpec](https://www.cyberspec.dev) component library and the Gemini API.
 
-To add components to your app, run the following command:
+## Setup
 
-```bash
-npx shadcn@latest add button
+Add `GEMINI_API_KEY` to `.env`, then run:
+
+```sh
+pnpm install
+pnpm dev
 ```
 
-This will place the ui components in the `components` directory.
+Open http://localhost:3000.
 
-## Using components
+## Scripts
 
-To use the components in your app, import them as follows:
+```sh
+pnpm dev        # start the dev server
+pnpm build      # production build
+pnpm start      # serve the production build
+pnpm lint       # oxlint
+pnpm typecheck  # tsc --noEmit
+```
 
-```tsx
-import { Button } from "@/components/ui/button";
+## CyberSpec components
+
+Components live in `components/ui` and are added from the `@cyberspec-ui` registry configured in `components.json`:
+
+```sh
+pnpm dlx shadcn@latest add @cyberspec-ui/<component>
 ```
