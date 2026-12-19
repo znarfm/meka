@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=block");
 @import "tailwindcss";
 
 @layer base {
@@ -15,6 +14,32 @@
 
 [data-skin="cyber"] [data-kit="navbar-links"]:empty {
   display: none;
+}
+
+.meka-navbar [data-kit="navbar-leading"],
+.meka-navbar [data-kit="navbar-trailing"] {
+  box-shadow: none;
+}
+
+@keyframes meka-bg-enter {
+  from {
+    opacity: 0;
+    transform: scale(1.02);
+  }
+  to {
+    opacity: 0.65;
+    transform: scale(1.05);
+  }
+}
+
+.meka-bg-enter {
+  animation: meka-bg-enter 1000ms ease-out both;
+}
+
+[data-fx="off"] .meka-bg-enter {
+  animation: none;
+  opacity: 0.65;
+  transform: none;
 }
 
 .meka-hero-title {

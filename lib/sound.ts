@@ -1,8 +1,7 @@
-import { soundSamples } from "@/lib/sound-samples"
-
 // Recorded ticks, button presses, toggles and modal cues share the Web Audio
-// bus with the remaining synthesized voices. PCM lives in a registry module so installed
-// components work without a hosted asset URL or an asynchronous first play.
+// bus with the remaining synthesized voices. PCM lives in a registry module
+// loaded on demand, so visitors with sound off don't download ~600KB of
+// samples before the app can hydrate.
 //
 // Sound is off until someone turns it on, and the choice is remembered.
 // `sfx(voice)` plays one; components call it from their handlers, and
@@ -68,10 +67,23 @@ const reversedSamples = {
   drawerClose: "drawerCloseBase",
   drawerCloseShort: "drawerCloseShortBase",
 } as const
-type Sample = keyof typeof soundSamples | keyof typeof reversedSamples
+type SoundSamples = typeof import("@/lib/sound-samples")["soundSamples"]
+type Sample = keyof SoundSamples | keyof typeof reversedSamples
 const buffers = new Map<Sample, AudioBuffer>()
 const adjustments = new Set<() => void>()
 const modalPlayback = new Map<Element, () => void>()
+let soundSamples: SoundSamples | null = null
+let samplesPromise: Promise<SoundSamples> | null = null
+let queuedSfx: { voice: Voice; owner?: Element } | null = null
+
+function loadSamples() {
+  if (soundSamples) return Promise.resolve(soundSamples)
+  samplesPromise ??= import("@/lib/sound-samples").then(({ soundSamples: loaded }) => {
+    soundSamples = loaded
+    return loaded
+  })
+  return samplesPromise
+}
 
 function stopAdjustments() {
   for (const stop of adjustments) stop()
@@ -93,7 +105,8 @@ function sampleBuffer(name: Sample) {
       buffers.set(name, buffer)
       return buffer
     }
-    const { pcm, sampleRate } = soundSamples[name as keyof typeof soundSamples]
+    if (!soundSamples) return null
+    const { pcm, sampleRate } = soundSamples[name as keyof SoundSamples]
     const bytes = atob(pcm)
     buffer = ctx.createBuffer(1, bytes.length / 2, sampleRate)
     const channel = buffer.getChannelData(0)
@@ -108,10 +121,12 @@ function sampleBuffer(name: Sample) {
 
 function sample(name: Sample, at: number, level: number, owner?: Element) {
   if (!ctx || !master) return
+  const buffer = sampleBuffer(name)
+  if (!buffer) return
   if (owner) modalPlayback.get(owner)?.()
   const source = ctx.createBufferSource()
   const gain = ctx.createGain()
-  source.buffer = sampleBuffer(name)
+  source.buffer = buffer
   gain.gain.value = level
   source.connect(gain).connect(master)
   const stop = () => {
@@ -173,6 +188,10 @@ function createAdjustmentSound() {
     if (!enabled) return stop()
     unlock()
     if (!ctx || !master || ctx.state !== "running") return
+    if (!soundSamples) {
+      void loadSamples()
+      return
+    }
     if (!source) {
       source = ctx.createBufferSource()
       gain = ctx.createGain()
@@ -193,6 +212,7 @@ function createAdjustmentSound() {
 // resumed) on the first press or key.
 function unlock() {
   if (!enabled || typeof AudioContext === "undefined") return
+  void loadSamples()
   if (!ctx) {
     ctx = new AudioContext()
     master = ctx.createGain()
@@ -291,6 +311,15 @@ function sfx(voice: Voice, owner?: Element) {
   if (!enabled) return
   unlock()
   if (!ctx || ctx.state !== "running") return
+  if (!soundSamples) {
+    queuedSfx = { voice, owner }
+    void loadSamples().then(() => {
+      if (!enabled || queuedSfx?.voice !== voice || queuedSfx.owner !== owner) return
+      queuedSfx = null
+      sfx(voice, owner)
+    })
+    return
+  }
   // Voices sharing a recording also share duplicate suppression: selecting
   // a menu option and closing its popup is one tick, not two stacked ticks.
   const now = performance.now()
