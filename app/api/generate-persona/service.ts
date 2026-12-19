@@ -69,6 +69,7 @@ export async function generatePersona(
       config: {
         responseMimeType: "application/json",
         responseSchema: personaSchema,
+        maxOutputTokens: 512,
       },
     }),
     generateAvatar(ai, avatarPrompts.lite),
