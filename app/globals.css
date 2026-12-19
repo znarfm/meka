@@ -13,6 +13,10 @@
   }
 }
 
+[data-skin="cyber"] [data-kit="navbar-links"]:empty {
+  display: none;
+}
+
 .meka-hero-title {
   font-family: var(--cy-font), sans-serif;
   font-size: clamp(3.5rem, 14vw, 7rem);

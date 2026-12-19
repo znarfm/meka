@@ -240,7 +240,7 @@ export function PersonaWizard() {
       <div className="relative z-10 mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6">
         <Navbar
           label="MEKA terminal"
-          items={[{ href: "#scan", label: "ID Scan", current: true }]}
+          items={[]}
           leading={
             <>
               <NavbarReadout label="Node" value="MEKA" tone="flag" />
@@ -266,10 +266,6 @@ export function PersonaWizard() {
           }
           trailing={fxButton}
           code="MEKA // NODE 3F:A2 // LINK STABLE"
-          onNavigate={(_, event) => {
-            event.preventDefault()
-            if (step !== "generating") handleReset()
-          }}
         />
 
         <main className="flex flex-1 flex-col justify-center">
